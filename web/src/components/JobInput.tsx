@@ -1,5 +1,7 @@
 import { useState } from "react";
 import { analyze, describeError, type Analysis } from "../api";
+import HumanCheck from "./HumanCheck";
+import { hasValidPass } from "../pass";
 
 type Mode = "text" | "link";
 
@@ -9,6 +11,7 @@ export default function JobInput({ onDone }: { onDone: (a: Analysis) => void }) 
   const [url, setUrl] = useState("");
   const [loading, setLoading] = useState(false);
   const [problem, setProblem] = useState<string | null>(null);
+  const [verified, setVerified] = useState(() => hasValidPass());
 
   const value = mode === "text" ? text : url;
 
@@ -55,6 +58,7 @@ export default function JobInput({ onDone }: { onDone: (a: Analysis) => void }) 
           rows={10}
           value={text}
           onChange={(e) => setText(e.target.value)}
+          maxLength={20000}
           placeholder="Paste the full job description here..."
           className="mt-4 w-full rounded-lg bg-slate-900 p-3 text-slate-100 outline-none ring-1 ring-slate-700 focus:ring-indigo-500"
         />
@@ -63,16 +67,23 @@ export default function JobInput({ onDone }: { onDone: (a: Analysis) => void }) 
           type="url"
           value={url}
           onChange={(e) => setUrl(e.target.value)}
+          maxLength={2048}
           placeholder="https://..."
           className="mt-4 w-full rounded-lg bg-slate-900 p-3 text-slate-100 outline-none ring-1 ring-slate-700 focus:ring-indigo-500"
         />
+      )}
+
+            {!verified && (
+        <div className="mt-4">
+          <HumanCheck onVerified={() => setVerified(true)} />
+        </div>
       )}
 
       {problem && <p className="mt-3 text-sm text-amber-300">{problem}</p>}
 
       <button
         onClick={submit}
-        disabled={loading || value.trim().length === 0}
+        disabled={loading || !verified || value.trim().length === 0}
         className="mt-4 w-full rounded-lg bg-indigo-500 py-2.5 font-semibold text-white disabled:opacity-50"
       >
         {loading ? "Reading the job..." : "Next"}

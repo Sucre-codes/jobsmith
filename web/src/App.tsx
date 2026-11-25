@@ -11,6 +11,7 @@ import {
   touchApplication,
   type SavedApplication,
 } from "./application";
+import FeedbackDialog from "./components/FeedbackDialog";
 
 export default function App() {
   const [boot] = useState(() => {
@@ -20,6 +21,8 @@ export default function App() {
   const [restored, setRestored] = useState<Session | null>(boot.session);
   const [waiting, setWaiting] = useState<SavedApplication | null>(boot.app);
   const [analysis, setAnalysis] = useState<Analysis | null>(boot.session?.analysis ?? null);
+  const [feedbackOpen, setFeedbackOpen] = useState(false);
+  const screen = analysis === null ? (waiting ? "welcome" : "start") : "app";
 
   function startNewJob() {
     clearSession();
@@ -91,12 +94,26 @@ export default function App() {
         />
       )}
 
-      <p className="mt-auto pt-6 text-xs text-slate-500">
+            <p className="mt-auto pt-6 text-xs text-slate-500">
         Saved details are kept on this device only.{" "}
+        <button
+          type="button"
+          onClick={() => setFeedbackOpen(true)}
+          className="underline hover:text-slate-300"
+        >
+          Send feedback
+        </button>
+        {" | "}
         <button type="button" onClick={deleteMyData} className="underline hover:text-slate-300">
           Delete my data
         </button>
       </p>
+
+      <FeedbackDialog
+        open={feedbackOpen}
+        onClose={() => setFeedbackOpen(false)}
+        screen={screen}
+      />
     </div>
   );
 }

@@ -1,4 +1,5 @@
 import { getPool } from "./keyPool.js";
+import { recordAiCall } from "../usage.js";
 
 export class AiBusyError extends Error {
   retryAfter: number;
@@ -13,7 +14,10 @@ export class AiJsonError extends AiRequestError {}
 
 export type Message = { role: "system" | "user" | "assistant"; content: string };
 
-type ChatReply = { choices?: { message?: { content?: unknown } }[] };
+type ChatReply = {
+  choices?: { message?: { content?: unknown } }[];
+  usage?: { prompt_tokens?: unknown; completion_tokens?: unknown };
+};
 
 export async function chatJson(
   messages: Message[],
@@ -51,6 +55,7 @@ export async function chatJson(
 
       if (res.ok) {
         const data = (await res.json()) as ChatReply;
+        recordAiCall(data.usage);
         const text = data.choices?.[0]?.message?.content;
         if (typeof text === "string") return text;
         pool.cooldown(k, 10);

@@ -5,10 +5,16 @@ import {
   type GenerateRequest,
   type ProfileDraft,
 } from "@jobsmith/shared";
-import { API_URL, type Analysis } from "./api";
+import { type Analysis } from "./api";
+import { waitText } from "./wait";
+import { postWithPass } from "./http";
 
 export function describeGenerateError(error: string, retryAfter?: number): string {
   switch (error) {
+        case "too_many_requests":
+      return `You're going a little fast. Try again in ${waitText(retryAfter)}.`;
+    case "daily_limit":
+      return `You've reached today's limit. Try again in ${waitText(retryAfter)}.`;
     case "invalid_request":
       return "Some details need fixing. Use Back to check each page.";
     case "not_enough_details":
@@ -19,7 +25,14 @@ export function describeGenerateError(error: string, retryAfter?: number): strin
       return "We couldn't write a good resume this time. Please try again.";
     case "network":
       return "Can't reach the server. Check your connection and try again.";
-    default:
+          case "bot_check_failed":
+    case "pass_required":
+      return "We couldn't confirm you're a real person. Reload the page and try again.";
+    case "check_unavailable":
+      return "The human check is unavailable right now. Try again in a moment.";
+        case "capacity":
+      return `Jobsmith has reached its limit for today. Please try again in ${waitText(retryAfter)}.`;
+      default:
       return "Something went wrong. Please try again.";
   }
 }
@@ -64,26 +77,15 @@ export type GenerateOutcome =
   | { ok: false; error: string; retryAfter?: number };
 
 export async function generate(request: GenerateRequest): Promise<GenerateOutcome> {
-  try {
-    const res = await fetch(`${API_URL}/generate`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(request),
-      signal: AbortSignal.timeout(90_000),
-    });
-    const data = await res.json();
-
-    if (res.ok) {
-      const parsed = GenerateResponse.safeParse(data);
-      if (parsed.success) return { ok: true, result: parsed.data };
-      return { ok: false, error: "failed" };
-    }
-    return {
-      ok: false,
-      error: String(data.error ?? "failed"),
-      retryAfter: data.retryAfter,
-    };
-  } catch {
-    return { ok: false, error: "network" };
+  const reply = await postWithPass("/generate", request, 90_000);
+  if (reply.ok) {
+    const parsed = GenerateResponse.safeParse(reply.data);
+    if (parsed.success) return { ok: true, result: parsed.data };
+    return { ok: false, error: "failed" };
   }
+  return {
+    ok: false,
+    error: String(reply.data.error ?? "failed"),
+    retryAfter: typeof reply.data.retryAfter === "number" ? reply.data.retryAfter : undefined,
+  };
 }

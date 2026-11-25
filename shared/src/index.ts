@@ -502,3 +502,15 @@ export function parseLimit(
 }
 
 export const QaList = z.array(QaItem).max(MAX_QA);
+
+export const FEEDBACK_CATEGORIES = ["bug", "idea", "other"] as const;
+
+export const FeedbackRequest = z.object({
+  category: z.enum(FEEDBACK_CATEGORIES),
+  message: z.string().trim().min(10).max(2000),
+  email: z.union([z.literal(""), z.string().trim().email().max(200)]).default(""),
+  screen: z.string().trim().max(40).default(""),
+  viewport: z.string().trim().max(20).default(""),
+});
+
+export type FeedbackRequest = z.infer<typeof FeedbackRequest>;
