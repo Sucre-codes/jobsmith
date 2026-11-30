@@ -1,0 +1,81 @@
+{
+  "title": "Votre CV est prêt",
+  "review": "Relisez avant d'envoyer. Ce texte a été rédigé par une IA à partir de vos informations et de l'offre ; corrigez tout ce qui ne correspond pas à ce que vous avez réellement fait.",
+  "present": "Présent",
+  "tapToCopy": "Touchez une information pour la copier",
+  "details": {
+    "email": "E-mail",
+    "phone": "Téléphone",
+    "location": "Lieu",
+    "link": "Lien {{name}}"
+  },
+  "sections": {
+    "experience": "Expérience",
+    "projects": "Projets",
+    "education": "Formation"
+  },
+  "actions": {
+    "again": "Le réécrire",
+    "againBusy": "Réécriture...",
+    "edit": "Modifier mes informations",
+    "another": "Postuler à une autre offre"
+  },
+  "files": {
+    "title": "Vos fichiers",
+    "resume": "CV PDF",
+    "letterPdf": "Lettre de motivation PDF",
+    "letterTxt": "Lettre de motivation TXT",
+    "copyLetter": "Copier la lettre de motivation",
+    "letterCopied": "Lettre de motivation copiée",
+    "letterCopyFailed": "Copie impossible. Utilisez plutôt le téléchargement TXT.",
+    "makeFailed": "Impossible de créer ce fichier. Veuillez réessayer."
+  },
+  "copy": {
+    "action": "Copier : {{what}}",
+    "done": "Copié : {{what}}",
+    "failed": "Copie impossible. Sélectionnez le texte et copiez-le à la main.",
+    "what": {
+      "experience": "Expérience",
+      "project": "Projet",
+      "education": "Formation"
+    }
+  },
+  "qa": {
+    "title": "Une question sur cette candidature ?",
+    "intro": "Collez une question du formulaire de candidature. Les réponses n'utilisent que vos informations et cette offre.",
+    "label": "Question de candidature",
+    "placeholder": "p. ex. Pourquoi voulez-vous travailler ici ? (100 mots max.)",
+    "limit": "Limite détectée : {{max}} {{unit}}. La réponse restera en dessous.",
+    "words": "mots",
+    "characters": "caractères",
+    "send": "Obtenir une réponse",
+    "sending": "Rédaction...",
+    "declined": "À vous de répondre à celle-ci",
+    "over": "Dépasse la limite de {{max}} {{unit}}",
+    "copy": "Copier",
+    "remove": "Supprimer cette réponse",
+    "copied": "Réponse copiée",
+    "copiedBrackets": "Réponse copiée. Complétez les [crochets] avant de l'envoyer."
+  },
+  "feedback": {
+    "title": "Envoyer un commentaire",
+    "close": "Fermer",
+    "kindLabel": "Type de commentaire",
+    "bug": "Quelque chose ne fonctionne pas",
+    "idea": "Une idée",
+    "other": "Autre chose",
+    "message": "Votre message",
+    "messagePlaceholder": "Dites-nous ce qui s'est passé ou ce qui améliorerait Jobsmith. N'incluez pas de mots de passe ni d'informations privées.",
+    "email": "Votre e-mail (facultatif)",
+    "emailPlaceholder": "Seulement si vous souhaitez une réponse",
+    "send": "Envoyer le commentaire",
+    "sending": "Envoi...",
+    "badEmail": "Vérifiez votre adresse e-mail ou laissez le champ vide.",
+    "thanks": "Merci ! Votre commentaire a bien été envoyé."
+  },
+  "crash": {
+    "title": "Une erreur est survenue",
+    "body": "Rechargez la page pour continuer. Votre progression est enregistrée dans cet onglet.",
+    "reload": "Recharger"
+  }
+}

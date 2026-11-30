@@ -1,0 +1,20 @@
+{
+  "about": {
+    "title": "À propos de Jobsmith",
+    "p1": "Jobsmith rédige un CV et une lettre de motivation pour chaque emploi auquel vous postulez. Vous collez une offre, ajoutez vos informations et obtenez des fichiers qui reprennent les mots de l'offre.",
+    "p2": "Les faits viennent de vous : vos employeurs, intitulés de poste, dates et diplômes. L'IA rédige le texte autour. Relisez toujours le résultat avant de l'envoyer.",
+    "p3": "Jobsmith ne conserve ni votre CV ni le texte de l'offre sur ses serveurs. Vos informations enregistrées restent dans votre navigateur et vous pouvez les supprimer à tout moment."
+  },
+  "howTo": {
+    "title": "Comment utiliser Jobsmith",
+    "soon": "Un guide visuel arrive bientôt."
+  },
+  "privacy": {
+    "title": "Confidentialité",
+    "soon": "Cette page est en cours de finalisation avant le lancement."
+  },
+  "terms": {
+    "title": "Conditions d'utilisation",
+    "soon": "Cette page est en cours de finalisation avant le lancement."
+  }
+}

@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import { X } from "lucide-react";
-
+import { useTranslation } from "react-i18next";
 type Props = {
   open: boolean;
   title: string;
@@ -20,6 +20,7 @@ export default function Lightbox({
   onAction,
   onClose,
 }: Props) {
+  const { t } = useTranslation("form");
   const ref = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
@@ -40,15 +41,15 @@ export default function Lightbox({
       onClick={(e) => {
         if (e.target === ref.current) onClose();
       }}
-      className="m-auto w-[min(92vw,32rem)] rounded-2xl bg-slate-800 p-0 text-slate-100 backdrop:bg-black/70"
+      className="m-auto w-[min(92vw,32rem)] rounded-2xl bg-surface p-0 text-ink backdrop:bg-black/70"
     >
       <div className="flex items-center justify-between px-4 py-3">
-        <p className="text-sm font-semibold text-white">{title}</p>
+        <p className="text-sm font-semibold text-ink">{title}</p>
         <button
           type="button"
           onClick={onClose}
-          aria-label="Close preview"
-          className="rounded-lg p-1.5 text-slate-300 hover:bg-slate-700 hover:text-white"
+          aria-label={t("look.close")}
+          className="rounded-lg p-1.5 text-soft hover:bg-sunken hover:text-ink"
         >
           <X aria-hidden="true" className="h-5 w-5" />
         </button>
@@ -62,7 +63,7 @@ export default function Lightbox({
         <button
           type="button"
           onClick={onAction}
-          className="w-full rounded-lg bg-indigo-500 py-2.5 text-sm font-semibold text-white"
+          className="w-full rounded-lg bg-ember py-2.5 text-sm font-semibold text-white"
         >
           {actionLabel}
         </button>

@@ -1,0 +1,120 @@
+{
+  "wizard": {
+    "applyingFor": "Applying for",
+    "changeJob": "Change job",
+    "step": "Step {{current}} of {{total}}: {{title}}",
+    "steps": {
+      "basics": "About you",
+      "background": "Your background",
+      "skills": "Skills and tools",
+      "links": "Your links",
+      "review": "Review"
+    },
+    "back": "Back",
+    "next": "Next",
+    "name": "Full name",
+    "email": "Email",
+    "phone": "Phone (optional)",
+    "location": "City and country (optional)",
+    "locationPlaceholder": "City, Country",
+    "usedSaved": "Filled from the saved details for {{name}}. Check every page before you generate.",
+    "clearForm": "Not you? Clear form",
+    "reviewIntro": "Everything is filled in. Pick a look for your resume, then Jobsmith will write it for this job.",
+    "saveDetails": "Save my details on this device",
+    "savedNote": "Saved on this device only: your contact details, links, languages, jobs, education and projects. Skills and tools are chosen fresh for each job. You can delete everything with the link at the bottom of the page.",
+    "generate": "Generate resume and cover letter",
+    "generating": "Writing your resume... this can take up to a minute",
+    "downloading": "Your 3 files are downloading. If your browser asks to allow multiple downloads, choose Allow.",
+    "downloadFailed": "We couldn't start the downloads automatically. Use the download buttons."
+  },
+  "validate": {
+    "email": "Enter a valid email address.",
+    "basics": "Enter your name and a valid email address.",
+    "required": "{{label}} is required."
+  },
+  "fields": {
+    "github": { "label": "GitHub profile", "placeholder": "yourname", "problem": "Check your GitHub username." },
+    "portfolio": { "label": "Portfolio website", "placeholder": "yourwebsite.com", "problem": "Check your portfolio link." },
+    "linkedin": { "label": "LinkedIn profile", "placeholder": "yourname", "problem": "Check your LinkedIn username." },
+    "behance": { "label": "Behance profile", "placeholder": "yourname", "problem": "Check your Behance username." },
+    "certifications": { "label": "Certifications", "placeholder": "Type one, then press Enter", "problem": "Check your certifications." },
+    "tools": { "label": "Tools", "placeholder": "Type one, then press Enter", "problem": "Check your tools." },
+    "spokenLanguages": { "label": "Spoken languages", "placeholder": "e.g. English, French", "problem": "Check your spoken languages." },
+    "skills": { "label": "Skills", "placeholder": "Type one, then press Enter", "problem": "Check your skills." },
+    "experience": { "label": "Work experience", "placeholder": "", "problem": "For each job, add a title, company and start date, and make sure the end date isn't before the start. Remove any blank job." },
+    "education": { "label": "Education", "placeholder": "", "problem": "Each school needs a name. Remove any blank entry." },
+    "projects": { "label": "Projects", "placeholder": "", "problem": "Each project needs a name. Remove any blank entry." }
+  },
+  "hint": { "prefilled": "Pre-filled from the job. Tap × to remove any you don't have." },
+  "tags": { "remove": "Remove {{tag}}" },
+  "experience": {
+    "title": "Job title",
+    "titlePlaceholder": "e.g. Marketing Manager",
+    "company": "Company",
+    "start": "Start date",
+    "end": "End date",
+    "current": "I currently work here",
+    "add": "Add a job",
+    "item": "Job {{n}}"
+  },
+  "education": {
+    "school": "School",
+    "schoolPlaceholder": "e.g. Your university",
+    "degree": "Degree or course",
+    "degreePlaceholder": "e.g. Bachelor's in Business",
+    "year": "Graduation year (or expected)",
+    "add": "Add education",
+    "item": "School {{n}}"
+  },
+  "projects": {
+    "name": "Project name",
+    "description": "What is it? (one line)",
+    "descriptionPlaceholder": "e.g. A mobile app for tracking workouts",
+    "link": "Link (optional)",
+    "linkPlaceholder": "yourproject.com",
+    "add": "Add a project",
+    "item": "Project {{n}}"
+  },
+  "common": {
+    "remove": "Remove",
+    "month": "Month",
+    "year": "Year",
+    "selectYear": "Select year",
+    "monthOf": "{{label}} month",
+    "yearOf": "{{label}} year"
+  },
+  "notice": {
+    "asks": "This job asks for {{asked}} of experience. Your jobs add up to {{total}}.",
+    "askedYears_one": "{{count}}+ year",
+    "askedYears_other": "{{count}}+ years",
+    "years_one": "{{count}} year",
+    "years_other": "{{count}} years",
+    "months_one": "{{count}} month",
+    "months_other": "{{count}} months",
+    "short": "Enter your real dates, because employers check them. Being a little short doesn't always rule you out."
+  },
+  "saved": {
+    "title": "Use saved details?",
+    "device": "Saved on this device only.",
+    "use": "Use",
+    "delete": "Delete",
+    "confirmDelete": "Delete the saved details for {{who}}?"
+  },
+  "look": {
+    "title": "Resume look",
+    "classic": "Classic",
+    "modern": "Modern",
+    "compact": "Compact",
+    "blurb": {
+      "classic": "Centered header, black and white. The safest choice.",
+      "modern": "Left-aligned with blue headings.",
+      "compact": "Smaller type, so longer careers fit on fewer pages."
+    },
+    "ats": "Every look is single-column plain text, which ATS software reads well.",
+    "preview": "Preview {{label}} look",
+    "sample": "{{label}} look (sample)",
+    "selected": "Selected",
+    "use": "Use {{label}}",
+    "close": "Close preview"
+  }
+}

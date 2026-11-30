@@ -1,19 +1,19 @@
+import { useTranslation } from "react-i18next";
 import {
-  dateRange,
   educationLine,
-  experienceCopy,
   projectCopy,
   type GenerateResponse,
   type ProfileDraft,
-  type QaItem
+  type QaItem,
 } from "@jobsmith/shared";
+import type { Analysis } from "../api";
+import { rangeLabel } from "../dates";
 import type { JobInfo } from "../pdf/download";
 import type { TemplateId } from "../pdf/styles";
 import Accordion from "./Accordion";
 import CopyChip from "./CopyChip";
 import CopyIconButton from "./CopyIconButton";
 import DownloadPanel from "./DownloadPanel";
-import type { Analysis } from "../api";
 import QuestionHelper from "./QuestionHelper";
 
 type Props = {
@@ -31,7 +31,7 @@ type Props = {
   onQa: (items: QaItem[]) => void;
 };
 
-const row = "flex items-start justify-between gap-3 rounded-lg bg-slate-800 p-3";
+const row = "flex items-start justify-between gap-3 rounded-lg bg-surface p-3 ring-1 ring-line";
 
 export default function Results({
   result,
@@ -45,34 +45,41 @@ export default function Results({
   analysis,
   draft,
   qa,
-  onQa
+  onQa,
 }: Props) {
+  const { t, i18n } = useTranslation("results");
+  const lng = i18n.resolvedLanguage ?? "en";
   const r = result.resume;
 
-  return (
-    <div className="w-full max-w-xl rounded-2xl bg-slate-800 p-6 shadow-lg">
-      <h2 className="text-2xl font-semibold text-white">Your resume is ready</h2>
+  const dates = (e: { start: string; end: string; current: boolean }) =>
+    rangeLabel(e.start, e.end, e.current, lng, t("present"));
 
-      <div className="mt-3 rounded-lg bg-amber-500/10 p-3 text-sm text-amber-200">
-        Review before you send. This was written by AI from your details and the job posting, so
-        edit anything that doesn't match what you actually did.
-      </div>
+  const experienceText = (e: (typeof r.experience)[number]) =>
+    [`${e.title}, ${e.company}`, dates(e), ...e.bullets.map((b) => `- ${b}`)].join("\n");
+
+  return (
+    <div className="w-full max-w-xl rounded-2xl border border-line bg-surface p-5 shadow-lg sm:p-6">
+      <h2 className="text-2xl font-semibold text-ink">{t("title")}</h2>
+
+      <div className="mt-3 rounded-lg bg-warn/10 p-3 text-sm text-warn-text">{t("review")}</div>
 
       <DownloadPanel result={result} job={job} template={template} />
 
-            <div className="mt-6">
-        <p className="text-2xl font-bold tracking-tight text-white">{r.basics.name}</p>
-        <p className="mb-2 mt-1 text-xs uppercase tracking-wide text-slate-400">
-          your details
+      <div className="mt-6">
+        <p className="font-display text-2xl font-semibold tracking-tight text-ink">
+          {r.basics.name}
         </p>
+        <p className="mb-2 mt-1 text-xs uppercase tracking-wide text-muted">{t("tapToCopy")}</p>
         <div className="flex flex-wrap gap-2">
-          <CopyChip label="Email" value={r.basics.email} />
-          {r.basics.phone && <CopyChip label="Phone" value={r.basics.phone} />}
-          {r.basics.location && <CopyChip label="Location" value={r.basics.location} />}
+          <CopyChip label={t("details.email")} value={r.basics.email} />
+          {r.basics.phone && <CopyChip label={t("details.phone")} value={r.basics.phone} />}
+          {r.basics.location && (
+            <CopyChip label={t("details.location")} value={r.basics.location} />
+          )}
           {r.links.map((l) => (
             <CopyChip
               key={l.label}
-              label={`${l.label} link`}
+              label={t("details.link", { name: l.label })}
               value={l.url}
               display={`${l.label}: ${l.url}`}
             />
@@ -82,52 +89,51 @@ export default function Results({
 
       <div className="mt-5 flex flex-col gap-3">
         {r.experience.length > 0 && (
-          <Accordion title="Experience" count={r.experience.length}>
+          <Accordion title={t("sections.experience")} count={r.experience.length}>
             {r.experience.map((e, i) => (
               <div key={i} className={row}>
                 <div className="min-w-0">
-                  <p className="truncate font-semibold text-white">{e.title}</p>
-                  <p className="truncate text-sm text-slate-300">{e.company}</p>
-                  <p className="text-xs text-slate-400">
-                    {dateRange(e.start, e.end, e.current)}
-                  </p>
+                  <p className="truncate font-semibold text-ink">{e.title}</p>
+                  <p className="truncate text-sm text-soft">{e.company}</p>
+                  <p className="text-xs text-muted">{dates(e)}</p>
                 </div>
-                <CopyIconButton label="Experience" text={experienceCopy(e)} />
+                <CopyIconButton what={t("copy.what.experience")} text={experienceText(e)} />
               </div>
             ))}
           </Accordion>
         )}
 
         {r.projects.length > 0 && (
-          <Accordion title="Projects" count={r.projects.length}>
+          <Accordion title={t("sections.projects")} count={r.projects.length}>
             {r.projects.map((p, i) => (
               <div key={i} className={row}>
                 <div className="min-w-0">
-                  <p className="truncate font-semibold text-white">{p.name}</p>
-                  {p.url && <p className="truncate text-sm text-slate-300">{p.url}</p>}
+                  <p className="truncate font-semibold text-ink">{p.name}</p>
+                  {p.url && <p className="truncate text-sm text-soft">{p.url}</p>}
                 </div>
-                <CopyIconButton label="Project" text={projectCopy(p)} />
+                <CopyIconButton what={t("copy.what.project")} text={projectCopy(p)} />
               </div>
             ))}
           </Accordion>
         )}
 
         {r.education.length > 0 && (
-          <Accordion title="Education" count={r.education.length}>
+          <Accordion title={t("sections.education")} count={r.education.length}>
             {r.education.map((e, i) => (
               <div key={i} className={row}>
                 <div className="min-w-0">
-                  <p className="truncate font-semibold text-white">{e.degree || e.school}</p>
-                  <p className="truncate text-sm text-slate-300">
+                  <p className="truncate font-semibold text-ink">{e.degree || e.school}</p>
+                  <p className="truncate text-sm text-soft">
                     {[e.degree ? e.school : "", e.year].filter(Boolean).join(" | ")}
                   </p>
                 </div>
-                <CopyIconButton label="Education" text={educationLine(e)} />
+                <CopyIconButton what={t("copy.what.education")} text={educationLine(e)} />
               </div>
             ))}
           </Accordion>
         )}
       </div>
+
       <QuestionHelper analysis={analysis} draft={draft} items={qa} onChange={onQa} />
 
       <div className="mt-5 flex flex-wrap items-center gap-3">
@@ -135,27 +141,27 @@ export default function Results({
           type="button"
           onClick={onRegenerate}
           disabled={busy}
-          className="rounded-lg bg-slate-700 px-4 py-2.5 text-sm text-slate-100 disabled:opacity-50"
+          className="rounded-lg bg-sunken px-4 py-2.5 text-sm text-ink disabled:opacity-50"
         >
-          {busy ? "Writing again..." : "Write it again"}
+          {busy ? t("actions.againBusy") : t("actions.again")}
         </button>
         <button
           type="button"
           onClick={onEdit}
-          className="rounded-lg bg-slate-700 px-4 py-2.5 text-sm text-slate-100"
+          className="rounded-lg bg-sunken px-4 py-2.5 text-sm text-ink"
         >
-          Edit my details
+          {t("actions.edit")}
         </button>
       </div>
 
-      {error && <p className="mt-2 text-sm text-amber-300">{error}</p>}
+      {error && <p className="mt-2 text-sm text-warn-text">{error}</p>}
 
       <button
         type="button"
         onClick={onRestart}
-        className="mt-3 text-sm text-indigo-300 underline"
+        className="mt-3 text-sm text-ember-text underline"
       >
-        Apply for another job
+        {t("actions.another")}
       </button>
     </div>
   );

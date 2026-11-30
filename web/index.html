@@ -2,9 +2,42 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Jobsmith - A resume made for each job</title>
+    <meta
+      name="description"
+      content="Paste a job post and get a tailored resume and cover letter, ready to download. Free, with no sign-up."
+    />
+    <meta name="theme-color" content="#fbf7f2" />
+    <meta name="color-scheme" content="light dark" />
+
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>web</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Jobsmith - A resume made for each job" />
+    <meta
+      property="og:description"
+      content="Paste a job post. Get a tailored resume and cover letter."
+    />
+    <meta property="og:image" content="/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("jobsmith:theme");
+          var dark = saved
+            ? saved === "dark"
+            : window.matchMedia("(prefers-color-scheme: dark)").matches;
+          document.documentElement.dataset.theme = dark ? "dark" : "light";
+          var bar = document.querySelector('meta[name="theme-color"]');
+          if (bar) bar.setAttribute("content", dark ? "#17120e" : "#fbf7f2");
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

@@ -1,30 +1,36 @@
 import { useEffect, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { PassError, exchangeToken } from "../pass";
+import { currentTheme } from "../theme";
 import { loadTurnstileApi } from "../turnstile";
 
 type Props = {
   onVerified: () => void;
 };
 
-function messageFor(error: unknown): string {
+type ErrorKey =
+  | "check.notSetUp"
+  | "check.didntLoad"
+  | "check.didntLoadOffline"
+  | "check.unavailable"
+  | "check.tooMany"
+  | "check.offline"
+  | "check.failed";
+
+function keyFor(error: unknown): ErrorKey {
   if (error instanceof PassError) {
-    if (error.code === "check_unavailable") {
-      return "The human check is unavailable right now. Try again in a moment.";
-    }
-    if (error.code === "too_many_requests") {
-      return "Too many attempts. Please try again later.";
-    }
-    if (error.code === "network") {
-      return "Can't reach the server. Check your connection and try again.";
-    }
+    if (error.code === "check_unavailable") return "check.unavailable";
+    if (error.code === "too_many_requests") return "check.tooMany";
+    if (error.code === "network") return "check.offline";
   }
-  return "We couldn't confirm you're a real person. Please try again.";
+  return "check.failed";
 }
 
 export default function HumanCheck({ onVerified }: Props) {
+  const { t } = useTranslation("tool");
   const box = useRef<HTMLDivElement>(null);
   const latest = useRef(onVerified);
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<ErrorKey | null>(null);
   const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
@@ -35,7 +41,7 @@ export default function HumanCheck({ onVerified }: Props) {
     const el = box.current;
     const siteKey = import.meta.env.VITE_TURNSTILE_SITE_KEY as string | undefined;
     if (!el || !siteKey) {
-      setError("The human check isn't set up. Reload the page.");
+      setError("check.notSetUp");
       return;
     }
 
@@ -48,17 +54,17 @@ export default function HumanCheck({ onVerified }: Props) {
         widget = api.render(el, {
           sitekey: siteKey,
           appearance: "always",
-          theme: "dark",
+          theme: currentTheme(),
           callback: async (token: string) => {
             try {
               await exchangeToken(token);
               if (!cancelled) latest.current();
             } catch (err) {
-              if (!cancelled) setError(messageFor(err));
+              if (!cancelled) setError(keyFor(err));
             }
           },
           "error-callback": () => {
-            if (!cancelled) setError("The human check didn't load. Please try again.");
+            if (!cancelled) setError("check.didntLoad");
           },
           "expire-callback": () => {
             if (!cancelled) api.reset(widget);
@@ -66,7 +72,7 @@ export default function HumanCheck({ onVerified }: Props) {
         });
       })
       .catch(() => {
-        if (!cancelled) setError("The human check didn't load. Check your connection and try again.");
+        if (!cancelled) setError("check.didntLoadOffline");
       });
 
     return () => {
@@ -89,17 +95,17 @@ export default function HumanCheck({ onVerified }: Props) {
       <div ref={box} className="min-h-[65px]" />
       {error ? (
         <div className="mt-2 flex flex-wrap items-center gap-3">
-          <p className="text-sm text-red-300">{error}</p>
+          <p className="text-sm text-bad-text">{t(error)}</p>
           <button
             type="button"
             onClick={retry}
-            className="rounded-lg bg-slate-700 px-3 py-1.5 text-sm text-slate-100"
+            className="rounded-lg bg-sunken px-3 py-1.5 text-sm text-ink"
           >
-            Try again
+            {t("check.retry")}
           </button>
         </div>
       ) : (
-        <p className="mt-2 text-xs text-slate-400">Complete this quick check to continue.</p>
+        <p className="mt-2 text-xs text-muted">{t("check.hint")}</p>
       )}
     </div>
   );

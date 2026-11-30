@@ -1,4 +1,5 @@
 import { Component, type ErrorInfo, type ReactNode } from "react";
+import { tr } from "../tr";
 
 type Props = { children: ReactNode };
 type State = { failed: boolean };
@@ -18,17 +19,17 @@ export default class ErrorBoundary extends Component<Props, State> {
     if (!this.state.failed) return this.props.children;
 
     return (
-      <div className="flex min-h-screen flex-col items-center justify-center gap-4 bg-slate-900 p-6 text-center">
-        <p className="text-lg font-semibold text-white">Something went wrong.</p>
-        <p className="max-w-sm text-sm text-slate-400">
-          Reload the page to continue where you left off.
+      <div className="flex min-h-screen flex-col items-center justify-center gap-4 bg-paper p-6 text-center">
+        <p className="text-lg font-semibold text-ink">{tr("results:crash.title")}</p>
+        <p className="max-w-sm text-sm text-muted">
+          {tr("results:crash.body")}
         </p>
         <button
           type="button"
           onClick={() => window.location.reload()}
-          className="rounded-lg bg-indigo-500 px-5 py-2.5 font-semibold text-white"
+          className="rounded-lg bg-ember px-5 py-2.5 font-semibold text-white"
         >
-          Reload
+         {tr("results:crash.reload")}
         </button>
       </div>
     );

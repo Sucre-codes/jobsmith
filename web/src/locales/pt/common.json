@@ -1,0 +1,31 @@
+{
+  "meta": {
+    "title": "Jobsmith - Um currículo feito para cada vaga",
+    "description": "Cole uma vaga e receba um currículo e uma carta de apresentação sob medida, prontos para baixar."
+  },
+  "nav": {
+    "home": "Início do Jobsmith",
+    "main": "Principal",
+    "howTo": "Como usar",
+    "about": "Sobre",
+    "menu": "Menu",
+    "language": "Idioma",
+    "skip": "Ir para o conteúdo",
+    "toLight": "Mudar para o modo claro",
+    "toDark": "Mudar para o modo escuro"
+  },
+  "footer": {
+    "privacy": "Privacidade",
+    "terms": "Termos",
+    "feedback": "Enviar feedback",
+    "deleteData": "Apagar meus dados",
+    "note": "Os dados salvos ficam apenas neste dispositivo.",
+    "rights": "© {{year}} Jobsmith",
+    "confirmDelete": "Apagar tudo o que o Jobsmith salvou neste dispositivo, incluindo os dados salvos e o seu currículo atual?"
+  },
+  "notFound": {
+    "title": "Página não encontrada",
+    "body": "Essa página não existe.",
+    "cta": "Voltar ao início"
+  }
+}

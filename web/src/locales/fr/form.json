@@ -1,0 +1,120 @@
+{
+  "wizard": {
+    "applyingFor": "Candidature pour",
+    "changeJob": "Changer d'offre",
+    "step": "Étape {{current}} sur {{total}} : {{title}}",
+    "steps": {
+      "basics": "À propos de vous",
+      "background": "Votre parcours",
+      "skills": "Compétences et outils",
+      "links": "Vos liens",
+      "review": "Vérification"
+    },
+    "back": "Retour",
+    "next": "Suivant",
+    "name": "Nom complet",
+    "email": "E-mail",
+    "phone": "Téléphone (facultatif)",
+    "location": "Ville et pays (facultatif)",
+    "locationPlaceholder": "Ville, Pays",
+    "usedSaved": "Rempli avec les informations enregistrées de {{name}}. Vérifiez chaque page avant de générer.",
+    "clearForm": "Ce n'est pas vous ? Effacer le formulaire",
+    "reviewIntro": "Tout est rempli. Choisissez un style pour votre CV, puis Jobsmith le rédigera pour cette offre.",
+    "saveDetails": "Enregistrer mes informations sur cet appareil",
+    "savedNote": "Enregistré uniquement sur cet appareil : vos coordonnées, liens, langues, emplois, formations et projets. Les compétences et les outils sont choisis à nouveau pour chaque offre. Vous pouvez tout supprimer avec le lien en bas de la page.",
+    "generate": "Générer le CV et la lettre de motivation",
+    "generating": "Rédaction de votre CV... cela peut prendre jusqu'à une minute",
+    "downloading": "Vos 3 fichiers se téléchargent. Si votre navigateur demande d'autoriser plusieurs téléchargements, choisissez Autoriser.",
+    "downloadFailed": "Nous n'avons pas pu lancer les téléchargements automatiquement. Utilisez les boutons de téléchargement."
+  },
+  "validate": {
+    "email": "Saisissez une adresse e-mail valide.",
+    "basics": "Saisissez votre nom et une adresse e-mail valide.",
+    "required": "{{label}} est obligatoire."
+  },
+  "fields": {
+    "github": { "label": "Profil GitHub", "placeholder": "votrenom", "problem": "Vérifiez votre nom d'utilisateur GitHub." },
+    "portfolio": { "label": "Site de portfolio", "placeholder": "votresite.com", "problem": "Vérifiez le lien de votre portfolio." },
+    "linkedin": { "label": "Profil LinkedIn", "placeholder": "votrenom", "problem": "Vérifiez votre nom d'utilisateur LinkedIn." },
+    "behance": { "label": "Profil Behance", "placeholder": "votrenom", "problem": "Vérifiez votre nom d'utilisateur Behance." },
+    "certifications": { "label": "Certifications", "placeholder": "Saisissez-en une, puis appuyez sur Entrée", "problem": "Vérifiez vos certifications." },
+    "tools": { "label": "Outils", "placeholder": "Saisissez-en un, puis appuyez sur Entrée", "problem": "Vérifiez vos outils." },
+    "spokenLanguages": { "label": "Langues parlées", "placeholder": "p. ex. français, anglais", "problem": "Vérifiez vos langues parlées." },
+    "skills": { "label": "Compétences", "placeholder": "Saisissez-en une, puis appuyez sur Entrée", "problem": "Vérifiez vos compétences." },
+    "experience": { "label": "Expérience professionnelle", "placeholder": "", "problem": "Pour chaque emploi, ajoutez un intitulé, une entreprise et une date de début, et vérifiez que la date de fin n'est pas antérieure au début. Supprimez les emplois vides." },
+    "education": { "label": "Formation", "placeholder": "", "problem": "Chaque établissement doit avoir un nom. Supprimez les entrées vides." },
+    "projects": { "label": "Projets", "placeholder": "", "problem": "Chaque projet doit avoir un nom. Supprimez les entrées vides." }
+  },
+  "hint": { "prefilled": "Pré-rempli d'après l'offre. Appuyez sur × pour retirer ce que vous n'avez pas." },
+  "tags": { "remove": "Retirer {{tag}}" },
+  "experience": {
+    "title": "Intitulé du poste",
+    "titlePlaceholder": "p. ex. Responsable marketing",
+    "company": "Entreprise",
+    "start": "Date de début",
+    "end": "Date de fin",
+    "current": "J'occupe actuellement ce poste",
+    "add": "Ajouter un emploi",
+    "item": "Emploi {{n}}"
+  },
+  "education": {
+    "school": "Établissement",
+    "schoolPlaceholder": "p. ex. Votre université",
+    "degree": "Diplôme ou cursus",
+    "degreePlaceholder": "p. ex. Licence en gestion",
+    "year": "Année d'obtention (ou prévue)",
+    "add": "Ajouter une formation",
+    "item": "Établissement {{n}}"
+  },
+  "projects": {
+    "name": "Nom du projet",
+    "description": "De quoi s'agit-il ? (une ligne)",
+    "descriptionPlaceholder": "p. ex. Une application mobile pour suivre ses séances de sport",
+    "link": "Lien (facultatif)",
+    "linkPlaceholder": "votreprojet.com",
+    "add": "Ajouter un projet",
+    "item": "Projet {{n}}"
+  },
+  "common": {
+    "remove": "Retirer",
+    "month": "Mois",
+    "year": "Année",
+    "selectYear": "Choisir l'année",
+    "monthOf": "{{label}} : mois",
+    "yearOf": "{{label}} : année"
+  },
+  "notice": {
+    "asks": "Cette offre demande {{asked}} d'expérience. Vos emplois totalisent {{total}}.",
+    "askedYears_one": "{{count}} an ou plus",
+    "askedYears_other": "{{count}} ans ou plus",
+    "years_one": "{{count}} an",
+    "years_other": "{{count}} ans",
+    "months_one": "{{count}} mois",
+    "months_other": "{{count}} mois",
+    "short": "Saisissez vos vraies dates, car les employeurs les vérifient. Être un peu en dessous n'est pas toujours éliminatoire."
+  },
+  "saved": {
+    "title": "Utiliser les informations enregistrées ?",
+    "device": "Enregistré uniquement sur cet appareil.",
+    "use": "Utiliser",
+    "delete": "Supprimer",
+    "confirmDelete": "Supprimer les informations enregistrées de {{who}} ?"
+  },
+  "look": {
+    "title": "Style du CV",
+    "classic": "Classique",
+    "modern": "Moderne",
+    "compact": "Compact",
+    "blurb": {
+      "classic": "En-tête centré, noir et blanc. Le choix le plus sûr.",
+      "modern": "Aligné à gauche, avec des titres bleus.",
+      "compact": "Texte plus petit, pour que les longs parcours tiennent sur moins de pages."
+    },
+    "ats": "Tous les styles sont en texte simple sur une seule colonne, ce que les logiciels ATS lisent bien.",
+    "preview": "Voir le style {{label}}",
+    "sample": "Style {{label}} (exemple)",
+    "selected": "Sélectionné",
+    "use": "Utiliser {{label}}",
+    "close": "Fermer l'aperçu"
+  }
+}

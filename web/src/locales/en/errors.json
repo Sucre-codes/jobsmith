@@ -1,0 +1,33 @@
+{
+  "too_short": "That looks too short to be a job description. Paste the full posting.",
+  "not_a_job": "That doesn't look like a job description. Paste the full text of one job posting.",
+  "job_list": "That page lists several jobs. Open the one you want, then paste its link or description.",
+  "invalid_url": "That doesn't look like a valid link. Check it and try again.",
+  "paste_instead": "This site doesn't allow automatic reading. Open the job, copy its description, and paste it here.",
+  "too_large": "That's too much text. Paste only the job description.",
+  "unreadable": "We couldn't make sense of that text. Try pasting the description again.",
+  "busy": "Jobsmith is busy right now. Try again in about {{wait}}.",
+  "too_many_requests": "You're going a little fast. Try again in {{wait}}.",
+  "daily_limit": "You've reached today's limit. Try again in {{wait}}.",
+  "capacity": "Jobsmith has reached its limit for today. Please try again in {{wait}}.",
+  "bot_check_failed": "We couldn't confirm you're a real person. Reload the page and try again.",
+  "check_unavailable": "The human check is unavailable right now. Try again in a moment.",
+  "network": "Can't reach the server. Check your connection and try again.",
+  "not_enough_details": "Add at least one job, school or project first.",
+  "invalid_generate": "Some details need fixing. Use Back to check each page.",
+  "invalid_answer": "Check the question and your details, then try again.",
+  "invalid_feedback": "Please write at least 10 characters, and check your email address if you added one.",
+  "write_failed": "We couldn't write a good resume this time. Please try again.",
+  "answer_failed": "We couldn't write a good answer this time. Please try again.",
+  "feedback_unavailable": "Feedback isn't available right now. Please try again later.",
+  "feedback_failed": "We couldn't send your message. Please try again.",
+  "generic": "Something went wrong. Please try again.",
+  "wait": {
+    "second_one": "{{count}} second",
+    "second_other": "{{count}} seconds",
+    "minute_one": "{{count}} minute",
+    "minute_other": "{{count}} minutes",
+    "hour_one": "{{count}} hour",
+    "hour_other": "{{count}} hours"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "about": {
+    "title": "Acerca de Jobsmith",
+    "p1": "Jobsmith escribe un currículum y una carta de presentación para cada empleo al que te postulas. Pegas una oferta, añades tus datos y obtienes archivos que usan las palabras de la propia oferta.",
+    "p2": "Los hechos vienen de ti: tus empleadores, cargos, fechas y estudios. La IA redacta el texto alrededor de ellos. Lee siempre el resultado antes de enviarlo.",
+    "p3": "Jobsmith no guarda tu currículum ni el texto de la oferta en sus servidores. Tus datos guardados permanecen en tu navegador y puedes borrarlos en cualquier momento."
+  },
+  "howTo": {
+    "title": "Cómo usar Jobsmith",
+    "soon": "Pronto habrá una guía visual."
+  },
+  "privacy": {
+    "title": "Privacidad",
+    "soon": "Esta página se está terminando antes del lanzamiento."
+  },
+  "terms": {
+    "title": "Términos de uso",
+    "soon": "Esta página se está terminando antes del lanzamiento."
+  }
+}

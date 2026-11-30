@@ -1,0 +1,32 @@
+{
+  "start": {
+    "title": "Pour quel emploi postulez-vous ?",
+    "subtitle": "Collez la description du poste ou un lien vers l'offre.",
+    "tabText": "Coller la description",
+    "tabLink": "Coller un lien",
+    "placeholderText": "Collez ici la description complète du poste...",
+    "placeholderLink": "https://...",
+    "next": "Suivant",
+    "reading": "Lecture de l'offre..."
+  },
+  "check": {
+    "hint": "Terminez cette vérification rapide pour continuer.",
+    "retry": "Réessayer",
+    "notSetUp": "La vérification humaine n'est pas configurée. Rechargez la page.",
+    "didntLoad": "La vérification humaine ne s'est pas chargée. Veuillez réessayer.",
+    "didntLoadOffline": "La vérification humaine ne s'est pas chargée. Vérifiez votre connexion et réessayez.",
+    "unavailable": "La vérification humaine est indisponible pour le moment. Réessayez dans un instant.",
+    "tooMany": "Trop de tentatives. Veuillez réessayer plus tard.",
+    "offline": "Impossible de joindre le serveur. Vérifiez votre connexion et réessayez.",
+    "failed": "Nous n'avons pas pu confirmer que vous êtes une vraie personne. Veuillez réessayer."
+  },
+  "welcome": {
+    "title": "Content de vous revoir",
+    "body": "Votre CV et votre lettre de motivation pour <b>{{job}}</b> sont toujours là. Vous les avez créés {{when}}.",
+    "jobAtCompany": "{{title}} chez {{company}}",
+    "saved": "Enregistré uniquement sur cet appareil.",
+    "continue": "Continuer avec cette offre",
+    "another": "Postuler à une autre offre",
+    "confirmAnother": "Postuler à une autre offre ? Cela supprime de cet appareil l'offre actuelle, le CV et la lettre de motivation."
+  }
+}

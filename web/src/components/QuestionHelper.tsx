@@ -1,5 +1,6 @@
 import { useState, type ReactNode } from "react";
 import { Copy, Loader, SendHorizontal, Trash2 } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import {
   MAX_QA,
   countWords,
@@ -26,7 +27,7 @@ const SPLIT_PLACEHOLDER = /(\[[^\]\n]{2,80}\])/g;
 function highlight(text: string): ReactNode[] {
   return text.split(SPLIT_PLACEHOLDER).map((part, i) =>
     i % 2 === 1 ? (
-      <mark key={i} className="rounded bg-amber-400/20 px-1 text-amber-200">
+      <mark key={i} className="rounded bg-warn/20 px-1 text-warn-text">
         {part}
       </mark>
     ) : (
@@ -36,6 +37,7 @@ function highlight(text: string): ReactNode[] {
 }
 
 export default function QuestionHelper({ analysis, draft, items, onChange }: Props) {
+  const { t } = useTranslation("results");
   const toast = useToast();
   const [question, setQuestion] = useState("");
   const [sending, setSending] = useState(false);
@@ -75,14 +77,10 @@ export default function QuestionHelper({ analysis, draft, items, onChange }: Pro
   async function copy(item: QaItem) {
     const ok = await copyText(item.text);
     if (!ok) {
-      toast.error("Couldn't copy. Select the text and copy it by hand.");
+      toast.error(t("copy.failed"));
       return;
     }
-    toast.success(
-      HAS_PLACEHOLDER.test(item.text)
-        ? "Answer copied. Fill in the [brackets] before you send it."
-        : "Answer copied"
-    );
+    toast.success(HAS_PLACEHOLDER.test(item.text) ? t("qa.copiedBrackets") : t("qa.copied"));
   }
 
   function remove(id: string) {
@@ -91,21 +89,19 @@ export default function QuestionHelper({ analysis, draft, items, onChange }: Pro
 
   return (
     <section className="mt-6">
-      <h3 className="text-base font-semibold text-white">Ask about this application</h3>
-      <p className="mt-1 text-sm text-slate-400">
-        Paste a question from the application form. Answers use only your details and this job.
-      </p>
+      <h3 className="text-base font-semibold text-ink">{t("qa.title")}</h3>
+      <p className="mt-1 text-sm text-muted">{t("qa.intro")}</p>
 
       <label htmlFor="qa-question" className="sr-only">
-        Application question
+        {t("qa.label")}
       </label>
       <textarea
         id="qa-question"
         rows={3}
-        maxLength={800}
+        maxLength={1500}
         value={question}
         disabled={sending}
-        placeholder="e.g. Why do you want to work here? (max 100 words)"
+        placeholder={t("qa.placeholder")}
         onChange={(e) => setQuestion(e.target.value)}
         onKeyDown={(e) => {
           if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
@@ -113,25 +109,25 @@ export default function QuestionHelper({ analysis, draft, items, onChange }: Pro
             void send();
           }
         }}
-        className="mt-3 w-full rounded-lg bg-slate-900 p-3 text-slate-100 outline-none ring-1 ring-slate-700 focus:ring-indigo-500 disabled:opacity-60"
+        className="mt-3 w-full rounded-lg bg-paper p-3 text-ink outline-none ring-1 ring-line placeholder:text-faint focus:ring-ember disabled:opacity-60"
       />
 
       <div className="mt-2 flex items-center justify-between gap-3">
-        <p className="text-xs text-slate-400">
-          {limit ? `Limit found: ${limit.max} ${limit.unit}. The answer will stay under it.` : ""}
+        <p className="text-xs text-muted">
+          {limit ? t("qa.limit", { max: limit.max, unit: t(`qa.${limit.unit}`) }) : ""}
         </p>
         <button
           type="button"
           onClick={send}
           disabled={!canSend}
-          className="inline-flex shrink-0 items-center gap-2 rounded-lg bg-indigo-500 px-4 py-2.5 text-sm font-semibold text-white disabled:opacity-50"
+          className="inline-flex shrink-0 items-center gap-2 rounded-lg bg-ember px-4 py-2.5 text-sm font-semibold text-white disabled:opacity-50"
         >
           {sending ? (
             <Loader aria-hidden="true" className="h-4 w-4 animate-spin" />
           ) : (
-            <SendHorizontal aria-hidden="true" className="h-4 w-4" />
+            <SendHorizontal aria-hidden="true" className="h-4 w-4 rtl:-scale-x-100" />
           )}
-          {sending ? "Writing..." : "Get answer"}
+          {sending ? t("qa.sending") : t("qa.send")}
         </button>
       </div>
 
@@ -150,47 +146,43 @@ export default function QuestionHelper({ analysis, draft, items, onChange }: Pro
             <article
               key={item.id}
               className={`rounded-xl p-4 ring-1 ${
-                declined ? "bg-amber-500/10 ring-amber-400/40" : "bg-slate-900/60 ring-slate-700"
+                declined ? "bg-warn/10 ring-warn/40" : "bg-paper/60 ring-line"
               }`}
             >
-             <p className="line-clamp-3 text-xs text-slate-400" title={item.question}>
+              <p className="line-clamp-3 text-xs text-muted" title={item.question}>
                 {item.question}
               </p>
               {declined && (
-                <p className="mt-2 text-xs font-semibold uppercase tracking-wide text-amber-300">
-                  Answer this one yourself
+                <p className="mt-2 text-xs font-semibold uppercase tracking-wide text-warn-text">
+                  {t("qa.declined")}
                 </p>
               )}
-              <p className="mt-2 whitespace-pre-wrap text-sm text-slate-100">
-                {highlight(item.text)}
-              </p>
+              <p className="mt-2 whitespace-pre-wrap text-sm text-ink">{highlight(item.text)}</p>
 
               <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
-                <p className={`text-xs ${over ? "text-red-300" : "text-slate-400"}`}>
-                                  {over && itemLimit ? (
-                  <p className="text-xs text-red-300">
-                    Over the limit of {itemLimit.max} {itemLimit.unit}
+                {over && itemLimit ? (
+                  <p className="text-xs text-bad-text">
+                    {t("qa.over", { max: itemLimit.max, unit: t(`qa.${itemLimit.unit}`) })}
                   </p>
                 ) : (
                   <span />
                 )}
-                </p>
                 <div className="flex gap-1">
                   {!declined && (
                     <button
                       type="button"
                       onClick={() => copy(item)}
-                      className="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-sm text-slate-200 hover:bg-slate-700"
+                      className="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-sm text-soft hover:bg-sunken"
                     >
                       <Copy aria-hidden="true" className="h-4 w-4" />
-                      Copy
+                      {t("qa.copy")}
                     </button>
                   )}
                   <button
                     type="button"
                     onClick={() => remove(item.id)}
-                    aria-label="Remove this answer"
-                    className="rounded-lg p-2 text-slate-400 hover:bg-slate-700 hover:text-white"
+                    aria-label={t("qa.remove")}
+                    className="rounded-lg p-2 text-muted hover:bg-sunken hover:text-ink"
                   >
                     <Trash2 aria-hidden="true" className="h-4 w-4" />
                   </button>

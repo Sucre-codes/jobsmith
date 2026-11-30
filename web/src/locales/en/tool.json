@@ -1,0 +1,32 @@
+{
+  "start": {
+    "title": "Which job are you applying for?",
+    "subtitle": "Paste the job description or a link to it.",
+    "tabText": "Paste description",
+    "tabLink": "Paste link",
+    "placeholderText": "Paste the full job description here...",
+    "placeholderLink": "https://...",
+    "next": "Next",
+    "reading": "Reading the job..."
+  },
+  "check": {
+    "hint": "Complete this quick check to continue.",
+    "retry": "Try again",
+    "notSetUp": "The human check isn't set up. Reload the page.",
+    "didntLoad": "The human check didn't load. Please try again.",
+    "didntLoadOffline": "The human check didn't load. Check your connection and try again.",
+    "unavailable": "The human check is unavailable right now. Try again in a moment.",
+    "tooMany": "Too many attempts. Please try again later.",
+    "offline": "Can't reach the server. Check your connection and try again.",
+    "failed": "We couldn't confirm you're a real person. Please try again."
+  },
+  "welcome": {
+    "title": "Welcome back",
+    "body": "Your resume and cover letter for <b>{{job}}</b> are still here. You made them {{when}}.",
+    "jobAtCompany": "{{title}} at {{company}}",
+    "saved": "Saved on this device only.",
+    "continue": "Continue with this job",
+    "another": "Apply for another job",
+    "confirmAnother": "Apply for another job? This removes the current job, resume and cover letter from this device."
+  }
+}

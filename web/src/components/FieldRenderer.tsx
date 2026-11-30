@@ -1,11 +1,13 @@
+import { useTranslation } from "react-i18next";
 import { specOf, type ProfileDraft } from "@jobsmith/shared";
 import type { Analysis } from "../api";
-import UrlInput from "./UrlInput";
-import TagInput from "./TagInput";
+import { fieldLabel, fieldPlaceholder } from "../fieldText";
+import EducationList from "./EducationList";
 import ExperienceList from "./ExperienceList";
 import ExperienceNotice from "./ExperienceNotice";
-import EducationList from "./EducationList";
 import ProjectList from "./ProjectList";
+import TagInput from "./TagInput";
+import UrlInput from "./UrlInput";
 
 type Props = {
   field: Analysis["fields"][number];
@@ -15,6 +17,8 @@ type Props = {
 };
 
 export default function FieldRenderer({ field, draft, yearsRequired, onSet }: Props) {
+  const { t } = useTranslation("form");
+
   switch (field.key) {
     case "github":
     case "portfolio":
@@ -23,10 +27,10 @@ export default function FieldRenderer({ field, draft, yearsRequired, onSet }: Pr
       const spec = specOf(field.key);
       return (
         <UrlInput
-          label={field.label}
+          label={fieldLabel(field.key)}
           required={field.required}
           prefix={spec.prefix}
-          placeholder={spec.placeholder}
+          placeholder={fieldPlaceholder(field.key)}
           value={draft[field.key]}
           onChange={(v) => onSet(field.key, v)}
         />
@@ -36,30 +40,24 @@ export default function FieldRenderer({ field, draft, yearsRequired, onSet }: Pr
     case "skills":
     case "tools":
     case "certifications":
-    case "spokenLanguages": {
-      const spec = specOf(field.key);
+    case "spokenLanguages":
       return (
         <TagInput
-          label={field.label}
+          label={fieldLabel(field.key)}
           required={field.required}
-          placeholder={spec.placeholder}
-          hint={
-            field.options.length > 0
-              ? "Pre-filled from the job. Tap × to remove any you don't have."
-              : undefined
-          }
+          placeholder={fieldPlaceholder(field.key)}
+          hint={field.options.length > 0 ? t("hint.prefilled") : undefined}
           value={draft[field.key]}
           onChange={(v) => onSet(field.key, v)}
         />
       );
-    }
 
     case "experience":
       return (
         <div className="flex flex-col gap-3">
           <ExperienceNotice items={draft.experience} yearsRequired={yearsRequired} />
           <ExperienceList
-            label={field.label}
+            label={fieldLabel("experience")}
             required={field.required}
             items={draft.experience}
             onChange={(v) => onSet("experience", v)}
@@ -70,7 +68,7 @@ export default function FieldRenderer({ field, draft, yearsRequired, onSet }: Pr
     case "education":
       return (
         <EducationList
-          label={field.label}
+          label={fieldLabel("education")}
           required={field.required}
           items={draft.education}
           onChange={(v) => onSet("education", v)}
@@ -80,7 +78,7 @@ export default function FieldRenderer({ field, draft, yearsRequired, onSet }: Pr
     case "projects":
       return (
         <ProjectList
-          label={field.label}
+          label={fieldLabel("projects")}
           required={field.required}
           items={draft.projects}
           onChange={(v) => onSet("projects", v)}

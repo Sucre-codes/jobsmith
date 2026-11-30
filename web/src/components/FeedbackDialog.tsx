@@ -1,24 +1,20 @@
 import { useEffect, useRef, useState } from "react";
 import { Send, X } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { FEEDBACK_CATEGORIES } from "@jobsmith/shared";
 import { describeFeedbackError, sendFeedback } from "../feedback";
 import { useToast } from "../toast";
 
 type Category = (typeof FEEDBACK_CATEGORIES)[number];
 
-const LABELS: Record<Category, string> = {
-  bug: "Something's broken",
-  idea: "An idea",
-  other: "Something else",
-};
-
 type Props = {
   open: boolean;
   onClose: () => void;
-  screen: string;
+  getScreen: () => string;
 };
 
-export default function FeedbackDialog({ open, onClose, screen }: Props) {
+export default function FeedbackDialog({ open, onClose, getScreen }: Props) {
+  const { t } = useTranslation("results");
   const toast = useToast();
   const ref = useRef<HTMLDialogElement>(null);
   const [category, setCategory] = useState<Category>("idea");
@@ -43,7 +39,7 @@ export default function FeedbackDialog({ open, onClose, screen }: Props) {
   async function send() {
     if (!canSend) return;
     if (email.trim() && !/^\S+@\S+\.\S+$/.test(email.trim())) {
-      toast.error("Check your email address, or leave it empty.");
+      toast.error(t("feedback.badEmail"));
       return;
     }
 
@@ -52,7 +48,7 @@ export default function FeedbackDialog({ open, onClose, screen }: Props) {
       category,
       message: trimmed,
       email: email.trim(),
-      screen,
+      screen: getScreen(),
       viewport: `${window.innerWidth}x${window.innerHeight}`,
     });
     setSending(false);
@@ -62,11 +58,14 @@ export default function FeedbackDialog({ open, onClose, screen }: Props) {
       return;
     }
 
-    toast.success("Thank you! Your feedback was sent.");
+    toast.success(t("feedback.thanks"));
     setMessage("");
     setEmail("");
     onClose();
   }
+
+  const field =
+    "w-full rounded-lg bg-paper text-sm text-ink outline-none ring-1 ring-line placeholder:text-faint focus:ring-ember disabled:opacity-60";
 
   return (
     <dialog
@@ -75,22 +74,26 @@ export default function FeedbackDialog({ open, onClose, screen }: Props) {
       onClick={(e) => {
         if (e.target === ref.current) onClose();
       }}
-      className="m-auto w-[min(92vw,30rem)] rounded-2xl bg-slate-800 p-0 text-slate-100 backdrop:bg-black/70"
+      className="m-auto w-[min(92vw,30rem)] rounded-2xl bg-surface p-0 text-ink backdrop:bg-black/70"
     >
       <div className="flex items-center justify-between px-5 pt-4">
-        <h2 className="text-lg font-semibold text-white">Send feedback</h2>
+        <h2 className="text-lg font-semibold text-ink">{t("feedback.title")}</h2>
         <button
           type="button"
           onClick={onClose}
-          aria-label="Close"
-          className="rounded-lg p-1.5 text-slate-300 hover:bg-slate-700 hover:text-white"
+          aria-label={t("feedback.close")}
+          className="rounded-lg p-1.5 text-muted hover:bg-sunken hover:text-ink"
         >
           <X aria-hidden="true" className="h-5 w-5" />
         </button>
       </div>
 
       <div className="flex flex-col gap-4 p-5">
-        <div className="grid grid-cols-3 gap-2" role="radiogroup" aria-label="Kind of feedback">
+        <div
+          className="grid grid-cols-3 gap-2"
+          role="radiogroup"
+          aria-label={t("feedback.kindLabel")}
+        >
           {FEEDBACK_CATEGORIES.map((c) => (
             <button
               key={c}
@@ -99,17 +102,17 @@ export default function FeedbackDialog({ open, onClose, screen }: Props) {
               aria-checked={category === c}
               onClick={() => setCategory(c)}
               className={`rounded-lg px-2 py-2 text-xs ${
-                category === c ? "bg-indigo-500 text-white" : "bg-slate-700 text-slate-200"
+                category === c ? "bg-ember text-white" : "bg-sunken text-soft"
               }`}
             >
-              {LABELS[c]}
+              {t(`feedback.${c}`)}
             </button>
           ))}
         </div>
 
         <div>
-          <label htmlFor="fb-message" className="mb-1 block text-sm font-medium text-slate-200">
-            Your message
+          <label htmlFor="fb-message" className="mb-1 block text-sm font-medium text-ink">
+            {t("feedback.message")}
           </label>
           <textarea
             id="fb-message"
@@ -117,15 +120,15 @@ export default function FeedbackDialog({ open, onClose, screen }: Props) {
             maxLength={2000}
             value={message}
             disabled={sending}
-            placeholder="Tell us what happened or what would make Jobsmith better. Please don't include passwords or private details."
+            placeholder={t("feedback.messagePlaceholder")}
             onChange={(e) => setMessage(e.target.value)}
-            className="w-full rounded-lg bg-slate-900 p-3 text-sm text-slate-100 outline-none ring-1 ring-slate-700 focus:ring-indigo-500 disabled:opacity-60"
+            className={`${field} p-3`}
           />
         </div>
 
         <div>
-          <label htmlFor="fb-email" className="mb-1 block text-sm font-medium text-slate-200">
-            Your email (optional)
+          <label htmlFor="fb-email" className="mb-1 block text-sm font-medium text-ink">
+            {t("feedback.email")}
           </label>
           <input
             id="fb-email"
@@ -133,9 +136,9 @@ export default function FeedbackDialog({ open, onClose, screen }: Props) {
             maxLength={200}
             value={email}
             disabled={sending}
-            placeholder="Only if you'd like a reply"
+            placeholder={t("feedback.emailPlaceholder")}
             onChange={(e) => setEmail(e.target.value)}
-            className="w-full rounded-lg bg-slate-900 px-3 py-2.5 text-sm text-slate-100 outline-none ring-1 ring-slate-700 focus:ring-indigo-500 disabled:opacity-60"
+            className={`${field} px-3 py-2.5`}
           />
         </div>
 
@@ -143,10 +146,10 @@ export default function FeedbackDialog({ open, onClose, screen }: Props) {
           type="button"
           onClick={send}
           disabled={!canSend}
-          className="inline-flex items-center justify-center gap-2 rounded-lg bg-indigo-500 py-2.5 font-semibold text-white disabled:opacity-50"
+          className="inline-flex items-center justify-center gap-2 rounded-lg bg-ember py-2.5 font-semibold text-white disabled:opacity-50"
         >
-          <Send aria-hidden="true" className="h-4 w-4" />
-          {sending ? "Sending..." : "Send feedback"}
+          <Send aria-hidden="true" className="h-4 w-4 rtl:-scale-x-100" />
+          {sending ? t("feedback.sending") : t("feedback.send")}
         </button>
       </div>
     </dialog>

@@ -1,4 +1,5 @@
 import { useId, useState } from "react";
+import { useTranslation } from "react-i18next";
 
 type Props = {
   label: string;
@@ -19,6 +20,7 @@ export default function TagInput({
   required,
   hint,
 }: Props) {
+  const { t } = useTranslation("form");
   const id = useId();
   const [draft, setDraft] = useState("");
   
@@ -40,23 +42,23 @@ export default function TagInput({
 
   return (
     <div>
-      <label htmlFor={id} className="mb-1 block text-sm font-medium text-slate-200">
+      <label htmlFor={id} className="mb-1 block text-sm font-medium text-ink">
         {label}
-        {required && <span className="text-amber-300"> *</span>}
+        {required && <span className="text-warn-text"> *</span>}
       </label>
-        {hint && <p className="mb-1 text-xs text-slate-400">{hint}</p>}
-      <div className="flex flex-wrap gap-2 rounded-lg bg-slate-900 p-2 ring-1 ring-slate-700 focus-within:ring-indigo-500">
+        {hint && <p className="mb-1 text-xs text-muted">{hint}</p>}
+      <div className="flex flex-wrap gap-2 rounded-lg bg-paper p-2 ring-1 ring-line focus-within:ring-ember">
         {value.map((tag, i) => (
           <span
             key={tag}
-            className="flex items-center gap-1 rounded-full bg-indigo-500/20 px-3 py-1 text-sm text-indigo-100"
+            className="flex items-center gap-1 rounded-full bg-ember/20 px-3 py-1 text-sm text-ember-ink"
           >
             {tag}
             <button
               type="button"
               onClick={() => remove(i)}
-              aria-label={`Remove ${tag}`}
-              className="text-indigo-200 hover:text-white"
+              aria-label={t("tags.remove", { tag })}
+              className="text-ember-text hover:text-ink"
             >
               ×
             </button>
@@ -93,7 +95,7 @@ export default function TagInput({
             addMany([draft]);
             setDraft("");
           }}
-          className="min-w-[8rem] flex-1 bg-transparent px-1 py-1 text-slate-100 outline-none"
+          className="min-w-[8rem] flex-1 bg-transparent px-1 py-1 text-ink outline-none"
         />
       </div>
     </div>

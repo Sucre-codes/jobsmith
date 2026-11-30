@@ -1,0 +1,32 @@
+{
+  "start": {
+    "title": "Para qual vaga você está se candidatando?",
+    "subtitle": "Cole a descrição da vaga ou um link para ela.",
+    "tabText": "Colar descrição",
+    "tabLink": "Colar link",
+    "placeholderText": "Cole aqui a descrição completa da vaga...",
+    "placeholderLink": "https://...",
+    "next": "Avançar",
+    "reading": "Lendo a vaga..."
+  },
+  "check": {
+    "hint": "Conclua esta verificação rápida para continuar.",
+    "retry": "Tentar de novo",
+    "notSetUp": "A verificação humana não está configurada. Recarregue a página.",
+    "didntLoad": "A verificação humana não carregou. Tente de novo.",
+    "didntLoadOffline": "A verificação humana não carregou. Verifique sua conexão e tente de novo.",
+    "unavailable": "A verificação humana está indisponível no momento. Tente de novo em instantes.",
+    "tooMany": "Muitas tentativas. Tente de novo mais tarde.",
+    "offline": "Não foi possível conectar ao servidor. Verifique sua conexão e tente de novo.",
+    "failed": "Não conseguimos confirmar que você é uma pessoa de verdade. Tente de novo."
+  },
+  "welcome": {
+    "title": "Que bom ver você de novo",
+    "body": "Seu currículo e sua carta de apresentação para <b>{{job}}</b> ainda estão aqui. Você os criou {{when}}.",
+    "jobAtCompany": "{{title}} em {{company}}",
+    "saved": "Salvo apenas neste dispositivo.",
+    "continue": "Continuar com esta vaga",
+    "another": "Candidatar-me a outra vaga",
+    "confirmAnother": "Candidatar-se a outra vaga? Isso remove deste dispositivo a vaga atual, o currículo e a carta de apresentação."
+  }
+}

@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { useTranslation } from "react-i18next";
 
 type Props<T> = {
   label: string;
@@ -23,6 +24,7 @@ export default function RepeatableGroup<T extends object>({
   renderItem,
   required,
 }: Props<T>) {
+  const { t } = useTranslation("form");
   function updateAt(index: number, patch: Partial<T>) {
     onChange(items.map((item, i) => (i === index ? { ...item, ...patch } : item)));
   }
@@ -37,22 +39,22 @@ export default function RepeatableGroup<T extends object>({
 
   return (
     <div>
-      <p className="mb-2 text-sm font-medium text-slate-200">
+      <p className="mb-2 text-sm font-medium text-ink">
         {label}
-        {required && <span className="text-amber-300"> *</span>}
+        {required && <span className="text-warn-text"> *</span>}
       </p>
 
       <div className="flex flex-col gap-4">
         {items.map((item, index) => (
-          <div key={index} className="rounded-xl bg-slate-900/60 p-4 ring-1 ring-slate-700">
+          <div key={index} className="rounded-xl bg-paper/60 p-4 ring-1 ring-line">
             <div className="mb-3 flex items-center justify-between">
-              <p className="text-sm font-semibold text-white">{itemTitle(item, index)}</p>
+              <p className="text-sm font-semibold text-ink">{itemTitle(item, index)}</p>
               <button
                 type="button"
                 onClick={() => removeAt(index)}
-                className="text-sm text-slate-400 hover:text-red-300"
+                className="text-sm text-muted hover:text-bad-text"
               >
-                Remove
+                {t("common.remove")}
               </button>
             </div>
             <div className="flex flex-col gap-3">
@@ -66,7 +68,7 @@ export default function RepeatableGroup<T extends object>({
         <button
           type="button"
           onClick={add}
-          className="mt-3 w-full rounded-lg border border-dashed border-slate-600 py-2.5 text-sm text-slate-300 hover:border-indigo-400 hover:text-white"
+          className="mt-3 w-full rounded-lg border border-dashed border-line-strong py-2.5 text-sm text-soft hover:border-ember hover:text-ink"
         >
           + {addLabel}
         </button>

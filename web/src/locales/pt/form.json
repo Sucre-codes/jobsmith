@@ -1,0 +1,120 @@
+{
+  "wizard": {
+    "applyingFor": "Candidatura para",
+    "changeJob": "Trocar de vaga",
+    "step": "Etapa {{current}} de {{total}}: {{title}}",
+    "steps": {
+      "basics": "Sobre você",
+      "background": "Sua trajetória",
+      "skills": "Habilidades e ferramentas",
+      "links": "Seus links",
+      "review": "Revisão"
+    },
+    "back": "Voltar",
+    "next": "Avançar",
+    "name": "Nome completo",
+    "email": "E-mail",
+    "phone": "Telefone (opcional)",
+    "location": "Cidade e país (opcional)",
+    "locationPlaceholder": "Cidade, País",
+    "usedSaved": "Preenchido com os dados salvos de {{name}}. Confira cada página antes de gerar.",
+    "clearForm": "Não é você? Limpar formulário",
+    "reviewIntro": "Tudo preenchido. Escolha um estilo para o seu currículo e o Jobsmith vai escrevê-lo para esta vaga.",
+    "saveDetails": "Salvar meus dados neste dispositivo",
+    "savedNote": "Salvo apenas neste dispositivo: seus dados de contato, links, idiomas, empregos, formação e projetos. Habilidades e ferramentas são escolhidas de novo a cada vaga. Você pode apagar tudo pelo link no final da página.",
+    "generate": "Gerar currículo e carta de apresentação",
+    "generating": "Escrevendo seu currículo... pode levar até um minuto",
+    "downloading": "Seus 3 arquivos estão sendo baixados. Se o navegador perguntar se permite vários downloads, escolha Permitir.",
+    "downloadFailed": "Não conseguimos iniciar os downloads automaticamente. Use os botões de download."
+  },
+  "validate": {
+    "email": "Informe um e-mail válido.",
+    "basics": "Informe seu nome e um e-mail válido.",
+    "required": "Preencha: {{label}}."
+  },
+  "fields": {
+    "github": { "label": "Perfil do GitHub", "placeholder": "seunome", "problem": "Confira seu nome de usuário do GitHub." },
+    "portfolio": { "label": "Site de portfólio", "placeholder": "seusite.com", "problem": "Confira o link do seu portfólio." },
+    "linkedin": { "label": "Perfil do LinkedIn", "placeholder": "seunome", "problem": "Confira seu nome de usuário do LinkedIn." },
+    "behance": { "label": "Perfil do Behance", "placeholder": "seunome", "problem": "Confira seu nome de usuário do Behance." },
+    "certifications": { "label": "Certificações", "placeholder": "Digite uma e pressione Enter", "problem": "Confira suas certificações." },
+    "tools": { "label": "Ferramentas", "placeholder": "Digite uma e pressione Enter", "problem": "Confira suas ferramentas." },
+    "spokenLanguages": { "label": "Idiomas que você fala", "placeholder": "ex.: português, inglês", "problem": "Confira seus idiomas." },
+    "skills": { "label": "Habilidades", "placeholder": "Digite uma e pressione Enter", "problem": "Confira suas habilidades." },
+    "experience": { "label": "Experiência profissional", "placeholder": "", "problem": "Em cada emprego, informe cargo, empresa e data de início, e confira se a data de término não é anterior ao início. Remova empregos em branco." },
+    "education": { "label": "Formação", "placeholder": "", "problem": "Cada instituição precisa de um nome. Remova entradas em branco." },
+    "projects": { "label": "Projetos", "placeholder": "", "problem": "Cada projeto precisa de um nome. Remova entradas em branco." }
+  },
+  "hint": { "prefilled": "Preenchido com base na vaga. Toque em × para remover o que você não tem." },
+  "tags": { "remove": "Remover {{tag}}" },
+  "experience": {
+    "title": "Cargo",
+    "titlePlaceholder": "ex.: Gerente de marketing",
+    "company": "Empresa",
+    "start": "Data de início",
+    "end": "Data de término",
+    "current": "Trabalho aqui atualmente",
+    "add": "Adicionar um emprego",
+    "item": "Emprego {{n}}"
+  },
+  "education": {
+    "school": "Instituição",
+    "schoolPlaceholder": "ex.: Sua universidade",
+    "degree": "Curso ou diploma",
+    "degreePlaceholder": "ex.: Bacharelado em Administração",
+    "year": "Ano de conclusão (ou previsto)",
+    "add": "Adicionar formação",
+    "item": "Instituição {{n}}"
+  },
+  "projects": {
+    "name": "Nome do projeto",
+    "description": "Do que se trata? (uma linha)",
+    "descriptionPlaceholder": "ex.: Um app para registrar treinos",
+    "link": "Link (opcional)",
+    "linkPlaceholder": "seuprojeto.com",
+    "add": "Adicionar um projeto",
+    "item": "Projeto {{n}}"
+  },
+  "common": {
+    "remove": "Remover",
+    "month": "Mês",
+    "year": "Ano",
+    "selectYear": "Selecionar ano",
+    "monthOf": "{{label}}: mês",
+    "yearOf": "{{label}}: ano"
+  },
+  "notice": {
+    "asks": "Esta vaga pede {{asked}} de experiência. Seus empregos somam {{total}}.",
+    "askedYears_one": "{{count}} ano ou mais",
+    "askedYears_other": "{{count}} anos ou mais",
+    "years_one": "{{count}} ano",
+    "years_other": "{{count}} anos",
+    "months_one": "{{count}} mês",
+    "months_other": "{{count}} meses",
+    "short": "Informe suas datas reais, porque as empresas conferem. Ficar um pouco abaixo nem sempre elimina você."
+  },
+  "saved": {
+    "title": "Usar dados salvos?",
+    "device": "Salvo apenas neste dispositivo.",
+    "use": "Usar",
+    "delete": "Apagar",
+    "confirmDelete": "Apagar os dados salvos de {{who}}?"
+  },
+  "look": {
+    "title": "Estilo do currículo",
+    "classic": "Clássico",
+    "modern": "Moderno",
+    "compact": "Compacto",
+    "blurb": {
+      "classic": "Cabeçalho centralizado, em preto e branco. A escolha mais segura.",
+      "modern": "Alinhado à esquerda, com títulos azuis.",
+      "compact": "Letra menor, para que trajetórias longas caibam em menos páginas."
+    },
+    "ats": "Todos os estilos usam texto simples em uma única coluna, que os sistemas ATS leem bem.",
+    "preview": "Ver o estilo {{label}}",
+    "sample": "Estilo {{label}} (exemplo)",
+    "selected": "Selecionado",
+    "use": "Usar {{label}}",
+    "close": "Fechar visualização"
+  }
+}

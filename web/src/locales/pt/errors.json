@@ -1,0 +1,33 @@
+{
+  "too_short": "Isso parece curto demais para ser uma descrição de vaga. Cole a vaga completa.",
+  "not_a_job": "Isso não parece uma descrição de vaga. Cole o texto completo de uma vaga.",
+  "job_list": "Essa página lista várias vagas. Abra a que você quer e cole o link ou a descrição dela.",
+  "invalid_url": "Esse link não parece válido. Confira e tente de novo.",
+  "paste_instead": "Este site não permite a leitura automática. Abra a vaga, copie a descrição e cole aqui.",
+  "too_large": "Há texto demais. Cole apenas a descrição da vaga.",
+  "unreadable": "Não conseguimos entender esse texto. Tente colar a descrição de novo.",
+  "busy": "O Jobsmith está ocupado agora. Tente de novo em cerca de {{wait}}.",
+  "too_many_requests": "Você está indo um pouco rápido. Tente de novo em {{wait}}.",
+  "daily_limit": "Você atingiu o limite de hoje. Tente de novo em {{wait}}.",
+  "capacity": "O Jobsmith atingiu o limite de hoje. Tente de novo em {{wait}}.",
+  "bot_check_failed": "Não conseguimos confirmar que você é uma pessoa de verdade. Recarregue a página e tente de novo.",
+  "check_unavailable": "A verificação humana está indisponível no momento. Tente de novo em instantes.",
+  "network": "Não foi possível conectar ao servidor. Verifique sua conexão e tente de novo.",
+  "not_enough_details": "Adicione primeiro pelo menos um emprego, uma formação ou um projeto.",
+  "invalid_generate": "Alguns dados precisam de correção. Use Voltar para conferir cada página.",
+  "invalid_answer": "Confira a pergunta e seus dados e tente de novo.",
+  "invalid_feedback": "Escreva pelo menos 10 caracteres e confira seu e-mail, se você informou um.",
+  "write_failed": "Não conseguimos escrever um bom currículo desta vez. Tente de novo.",
+  "answer_failed": "Não conseguimos escrever uma boa resposta desta vez. Tente de novo.",
+  "feedback_unavailable": "O envio de feedback não está disponível agora. Tente mais tarde.",
+  "feedback_failed": "Não conseguimos enviar sua mensagem. Tente de novo.",
+  "generic": "Algo deu errado. Tente de novo.",
+  "wait": {
+    "second_one": "{{count}} segundo",
+    "second_other": "{{count}} segundos",
+    "minute_one": "{{count}} minuto",
+    "minute_other": "{{count}} minutos",
+    "hour_one": "{{count}} hora",
+    "hour_other": "{{count}} horas"
+  }
+}

@@ -1,4 +1,5 @@
-import { experienceMonths, formatDuration, type ExperienceItem } from "@jobsmith/shared";
+import { useTranslation } from "react-i18next";
+import { experienceMonths, type ExperienceItem } from "@jobsmith/shared";
 
 type Props = {
   items: ExperienceItem[];
@@ -6,27 +7,31 @@ type Props = {
 };
 
 export default function ExperienceNotice({ items, yearsRequired }: Props) {
+  const { t } = useTranslation("form");
   if (!yearsRequired) return null;
 
   const months = experienceMonths(items);
   const enough = months >= yearsRequired * 12;
-  const asked = `${yearsRequired}+ year${yearsRequired === 1 ? "" : "s"}`;
+  const y = Math.floor(months / 12);
+  const m = months % 12;
+
+  const parts: string[] = [];
+  if (y > 0) parts.push(t("notice.years", { count: y }));
+  if (m > 0 || y === 0) parts.push(t("notice.months", { count: m }));
 
   return (
     <div
       className={`rounded-lg p-3 text-sm ${
-        enough ? "bg-emerald-500/10 text-emerald-200" : "bg-amber-500/10 text-amber-200"
+        enough ? "bg-ok/10 text-ok-text" : "bg-warn/10 text-warn-text"
       }`}
     >
       <p>
-        This job asks for {asked} of experience. Your jobs add up to {formatDuration(months)}.
+        {t("notice.asks", {
+          asked: t("notice.askedYears", { count: yearsRequired }),
+          total: parts.join(" "),
+        })}
       </p>
-      {!enough && (
-        <p className="mt-1">
-          Enter your real dates, because employers check them. Being a little short doesn't
-          always rule you out.
-        </p>
-      )}
+      {!enough && <p className="mt-1">{t("notice.short")}</p>}
     </div>
   );
 }

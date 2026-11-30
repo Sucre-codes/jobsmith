@@ -1,0 +1,32 @@
+{
+  "start": {
+    "title": "¿A qué empleo te postulas?",
+    "subtitle": "Pega la descripción del empleo o un enlace.",
+    "tabText": "Pegar descripción",
+    "tabLink": "Pegar enlace",
+    "placeholderText": "Pega aquí la descripción completa del empleo...",
+    "placeholderLink": "https://...",
+    "next": "Siguiente",
+    "reading": "Leyendo el empleo..."
+  },
+  "check": {
+    "hint": "Completa esta verificación rápida para continuar.",
+    "retry": "Intentar de nuevo",
+    "notSetUp": "La verificación humana no está configurada. Recarga la página.",
+    "didntLoad": "La verificación humana no se cargó. Inténtalo de nuevo.",
+    "didntLoadOffline": "La verificación humana no se cargó. Revisa tu conexión e inténtalo de nuevo.",
+    "unavailable": "La verificación humana no está disponible ahora. Inténtalo en un momento.",
+    "tooMany": "Demasiados intentos. Inténtalo más tarde.",
+    "offline": "No se pudo conectar con el servidor. Revisa tu conexión e inténtalo de nuevo.",
+    "failed": "No pudimos confirmar que eres una persona real. Inténtalo de nuevo."
+  },
+  "welcome": {
+    "title": "Te damos la bienvenida de nuevo",
+    "body": "Tu currículum y tu carta de presentación para <b>{{job}}</b> siguen aquí. Los creaste {{when}}.",
+    "jobAtCompany": "{{title}} en {{company}}",
+    "saved": "Guardado solo en este dispositivo.",
+    "continue": "Continuar con este empleo",
+    "another": "Postularme a otro empleo",
+    "confirmAnother": "¿Postularte a otro empleo? Se eliminarán de este dispositivo el empleo actual, el currículum y la carta de presentación."
+  }
+}

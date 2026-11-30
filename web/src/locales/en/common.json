@@ -1,0 +1,31 @@
+{
+  "meta": {
+    "title": "Jobsmith - A resume made for each job",
+    "description": "Paste a job post and get a tailored resume and cover letter, ready to download."
+  },
+  "nav": {
+    "home": "Jobsmith home",
+    "main": "Main",
+    "howTo": "How to use",
+    "about": "About",
+    "menu": "Menu",
+    "language": "Language",
+    "skip": "Skip to content",
+    "toLight": "Switch to light mode",
+    "toDark": "Switch to dark mode"
+  },
+  "footer": {
+    "privacy": "Privacy",
+    "terms": "Terms",
+    "feedback": "Send feedback",
+    "deleteData": "Delete my data",
+    "note": "Saved details are kept on this device only.",
+    "rights": "© {{year}} Jobsmith",
+    "confirmDelete": "Delete everything Jobsmith saved on this device, including saved details and your current resume?"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "body": "That page doesn't exist.",
+    "cta": "Back to the start"
+  }
+}

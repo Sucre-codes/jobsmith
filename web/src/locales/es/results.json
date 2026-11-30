@@ -1,0 +1,81 @@
+{
+  "title": "Tu currículum está listo",
+  "review": "Revísalo antes de enviarlo. Lo escribió una IA a partir de tus datos y de la oferta de empleo, así que corrige lo que no coincida con lo que realmente hiciste.",
+  "present": "Actualidad",
+  "tapToCopy": "Toca un dato para copiarlo",
+  "details": {
+    "email": "Correo electrónico",
+    "phone": "Teléfono",
+    "location": "Ubicación",
+    "link": "Enlace de {{name}}"
+  },
+  "sections": {
+    "experience": "Experiencia",
+    "projects": "Proyectos",
+    "education": "Educación"
+  },
+  "actions": {
+    "again": "Escribirlo de nuevo",
+    "againBusy": "Escribiendo de nuevo...",
+    "edit": "Editar mis datos",
+    "another": "Postularme a otro empleo"
+  },
+  "files": {
+    "title": "Tus archivos",
+    "resume": "Currículum PDF",
+    "letterPdf": "Carta de presentación PDF",
+    "letterTxt": "Carta de presentación TXT",
+    "copyLetter": "Copiar carta de presentación",
+    "letterCopied": "Carta de presentación copiada",
+    "letterCopyFailed": "No se pudo copiar. Usa la descarga TXT.",
+    "makeFailed": "No pudimos crear ese archivo. Inténtalo de nuevo."
+  },
+  "copy": {
+    "action": "Copiar: {{what}}",
+    "done": "Copiado: {{what}}",
+    "failed": "No se pudo copiar. Selecciona el texto y cópialo a mano.",
+    "what": {
+      "experience": "Experiencia",
+      "project": "Proyecto",
+      "education": "Educación"
+    }
+  },
+  "qa": {
+    "title": "Pregunta sobre esta postulación",
+    "intro": "Pega una pregunta del formulario de postulación. Las respuestas usan solo tus datos y este empleo.",
+    "label": "Pregunta de la postulación",
+    "placeholder": "p. ej. ¿Por qué quieres trabajar aquí? (máx. 100 palabras)",
+    "limit": "Límite detectado: {{max}} {{unit}}. La respuesta se mantendrá por debajo.",
+    "words": "palabras",
+    "characters": "caracteres",
+    "send": "Obtener respuesta",
+    "sending": "Escribiendo...",
+    "declined": "Esta debes responderla tú",
+    "over": "Supera el límite de {{max}} {{unit}}",
+    "copy": "Copiar",
+    "remove": "Quitar esta respuesta",
+    "copied": "Respuesta copiada",
+    "copiedBrackets": "Respuesta copiada. Completa los [corchetes] antes de enviarla."
+  },
+  "feedback": {
+    "title": "Enviar comentarios",
+    "close": "Cerrar",
+    "kindLabel": "Tipo de comentario",
+    "bug": "Algo no funciona",
+    "idea": "Una idea",
+    "other": "Otra cosa",
+    "message": "Tu mensaje",
+    "messagePlaceholder": "Cuéntanos qué pasó o qué mejoraría Jobsmith. No incluyas contraseñas ni datos privados.",
+    "email": "Tu correo (opcional)",
+    "emailPlaceholder": "Solo si quieres una respuesta",
+    "send": "Enviar comentarios",
+    "sending": "Enviando...",
+    "badEmail": "Revisa tu correo electrónico o déjalo vacío.",
+    "thanks": "¡Gracias! Se envió tu comentario."
+  },
+  "crash": {
+    "title": "Algo salió mal",
+    "body": "Recarga la página para continuar. Tu progreso está guardado en esta pestaña.",
+    "reload": "Recargar"
+  }
+}

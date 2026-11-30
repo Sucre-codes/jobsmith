@@ -1,0 +1,31 @@
+{
+  "meta": {
+    "title": "Jobsmith - Un currículum hecho para cada empleo",
+    "description": "Pega una oferta de empleo y obtén un currículum y una carta de presentación a medida, listos para descargar."
+  },
+  "nav": {
+    "home": "Inicio de Jobsmith",
+    "main": "Principal",
+    "howTo": "Cómo usar",
+    "about": "Acerca de",
+    "menu": "Menú",
+    "language": "Idioma",
+    "skip": "Saltar al contenido",
+    "toLight": "Cambiar a modo claro",
+    "toDark": "Cambiar a modo oscuro"
+  },
+  "footer": {
+    "privacy": "Privacidad",
+    "terms": "Términos",
+    "feedback": "Enviar comentarios",
+    "deleteData": "Borrar mis datos",
+    "note": "Los datos guardados se conservan solo en este dispositivo.",
+    "rights": "© {{year}} Jobsmith",
+    "confirmDelete": "¿Borrar todo lo que Jobsmith guardó en este dispositivo, incluidos los datos guardados y tu currículum actual?"
+  },
+  "notFound": {
+    "title": "Página no encontrada",
+    "body": "Esa página no existe.",
+    "cta": "Volver al inicio"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "about": {
+    "title": "About Jobsmith",
+    "p1": "Jobsmith writes a resume and a cover letter for each job you apply to. You paste a job post, add your details, and get files that use the job's own wording.",
+    "p2": "The facts come from you: your employers, titles, dates and schools. The AI writes the wording around them. Always read the result before you send it.",
+    "p3": "Jobsmith doesn't keep your resume or the job text on its servers. Your saved details stay in your browser, and you can delete them at any time."
+  },
+  "howTo": {
+    "title": "How to use Jobsmith",
+    "soon": "A visual guide is on its way."
+  },
+  "privacy": {
+    "title": "Privacy",
+    "soon": "This page is being finalized before launch."
+  },
+  "terms": {
+    "title": "Terms of use",
+    "soon": "This page is being finalized before launch."
+  }
+}

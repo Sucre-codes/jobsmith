@@ -6,35 +6,11 @@ import {
   type ProfileDraft,
 } from "@jobsmith/shared";
 import { type Analysis } from "./api";
-import { waitText } from "./wait";
 import { postWithPass } from "./http";
+import { errorMessage } from "./errors";
 
 export function describeGenerateError(error: string, retryAfter?: number): string {
-  switch (error) {
-        case "too_many_requests":
-      return `You're going a little fast. Try again in ${waitText(retryAfter)}.`;
-    case "daily_limit":
-      return `You've reached today's limit. Try again in ${waitText(retryAfter)}.`;
-    case "invalid_request":
-      return "Some details need fixing. Use Back to check each page.";
-    case "not_enough_details":
-      return "Add at least one job, school or project, so there is something to write from.";
-    case "busy":
-      return `Jobsmith is busy right now. Try again in about ${retryAfter ?? 30} seconds.`;
-    case "write_failed":
-      return "We couldn't write a good resume this time. Please try again.";
-    case "network":
-      return "Can't reach the server. Check your connection and try again.";
-          case "bot_check_failed":
-    case "pass_required":
-      return "We couldn't confirm you're a real person. Reload the page and try again.";
-    case "check_unavailable":
-      return "The human check is unavailable right now. Try again in a moment.";
-        case "capacity":
-      return `Jobsmith has reached its limit for today. Please try again in ${waitText(retryAfter)}.`;
-      default:
-      return "Something went wrong. Please try again.";
-  }
+  return errorMessage(error, retryAfter, "generate").message;
 }
 
 export function buildRequest(

@@ -1,0 +1,31 @@
+{
+  "meta": {
+    "title": "Jobsmith - Un CV fait pour chaque emploi",
+    "description": "Collez une offre d'emploi et obtenez un CV et une lettre de motivation sur mesure, prêts à télécharger."
+  },
+  "nav": {
+    "home": "Accueil Jobsmith",
+    "main": "Principale",
+    "howTo": "Mode d'emploi",
+    "about": "À propos",
+    "menu": "Menu",
+    "language": "Langue",
+    "skip": "Aller au contenu",
+    "toLight": "Passer en mode clair",
+    "toDark": "Passer en mode sombre"
+  },
+  "footer": {
+    "privacy": "Confidentialité",
+    "terms": "Conditions",
+    "feedback": "Envoyer un commentaire",
+    "deleteData": "Supprimer mes données",
+    "note": "Les informations enregistrées restent uniquement sur cet appareil.",
+    "rights": "© {{year}} Jobsmith",
+    "confirmDelete": "Supprimer tout ce que Jobsmith a enregistré sur cet appareil, y compris les informations enregistrées et votre CV actuel ?"
+  },
+  "notFound": {
+    "title": "Page introuvable",
+    "body": "Cette page n'existe pas.",
+    "cta": "Retour à l'accueil"
+  }
+}

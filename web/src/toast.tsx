@@ -62,7 +62,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
             onClick={hide}
             role={current.kind === "error" ? "alert" : "status"}
             className={`toast-in pointer-events-auto flex max-w-sm items-start gap-3 rounded-xl px-4 py-3 text-left text-sm font-medium text-white shadow-lg ${
-              current.kind === "success" ? "bg-emerald-600" : "bg-red-600"
+              current.kind === "success" ? "bg-ok" : "bg-bad"
             }`}
           >
             <span aria-hidden="true" className="mt-0.5 text-base leading-none">

@@ -1,0 +1,81 @@
+{
+  "title": "Seu currículo está pronto",
+  "review": "Revise antes de enviar. Ele foi escrito por uma IA a partir dos seus dados e da vaga, então corrija o que não corresponder ao que você realmente fez.",
+  "present": "Atual",
+  "tapToCopy": "Toque em um dado para copiá-lo",
+  "details": {
+    "email": "E-mail",
+    "phone": "Telefone",
+    "location": "Localização",
+    "link": "Link do {{name}}"
+  },
+  "sections": {
+    "experience": "Experiência",
+    "projects": "Projetos",
+    "education": "Formação"
+  },
+  "actions": {
+    "again": "Escrever de novo",
+    "againBusy": "Escrevendo de novo...",
+    "edit": "Editar meus dados",
+    "another": "Candidatar-me a outra vaga"
+  },
+  "files": {
+    "title": "Seus arquivos",
+    "resume": "Currículo PDF",
+    "letterPdf": "Carta de apresentação PDF",
+    "letterTxt": "Carta de apresentação TXT",
+    "copyLetter": "Copiar carta de apresentação",
+    "letterCopied": "Carta de apresentação copiada",
+    "letterCopyFailed": "Não foi possível copiar. Use o download em TXT.",
+    "makeFailed": "Não conseguimos criar esse arquivo. Tente de novo."
+  },
+  "copy": {
+    "action": "Copiar: {{what}}",
+    "done": "Copiado: {{what}}",
+    "failed": "Não foi possível copiar. Selecione o texto e copie manualmente.",
+    "what": {
+      "experience": "Experiência",
+      "project": "Projeto",
+      "education": "Formação"
+    }
+  },
+  "qa": {
+    "title": "Pergunte sobre esta candidatura",
+    "intro": "Cole uma pergunta do formulário de candidatura. As respostas usam apenas os seus dados e esta vaga.",
+    "label": "Pergunta da candidatura",
+    "placeholder": "ex.: Por que você quer trabalhar aqui? (máx. 100 palavras)",
+    "limit": "Limite encontrado: {{max}} {{unit}}. A resposta ficará abaixo dele.",
+    "words": "palavras",
+    "characters": "caracteres",
+    "send": "Obter resposta",
+    "sending": "Escrevendo...",
+    "declined": "Esta você deve responder",
+    "over": "Acima do limite de {{max}} {{unit}}",
+    "copy": "Copiar",
+    "remove": "Remover esta resposta",
+    "copied": "Resposta copiada",
+    "copiedBrackets": "Resposta copiada. Preencha os [colchetes] antes de enviar."
+  },
+  "feedback": {
+    "title": "Enviar feedback",
+    "close": "Fechar",
+    "kindLabel": "Tipo de feedback",
+    "bug": "Algo não está funcionando",
+    "idea": "Uma ideia",
+    "other": "Outra coisa",
+    "message": "Sua mensagem",
+    "messagePlaceholder": "Conte o que aconteceu ou o que melhoraria o Jobsmith. Não inclua senhas nem dados privados.",
+    "email": "Seu e-mail (opcional)",
+    "emailPlaceholder": "Só se quiser uma resposta",
+    "send": "Enviar feedback",
+    "sending": "Enviando...",
+    "badEmail": "Confira seu e-mail ou deixe o campo vazio.",
+    "thanks": "Obrigado! Seu feedback foi enviado."
+  },
+  "crash": {
+    "title": "Algo deu errado",
+    "body": "Recarregue a página para continuar. Seu progresso está salvo nesta aba.",
+    "reload": "Recarregar"
+  }
+}

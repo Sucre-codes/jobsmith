@@ -1,0 +1,33 @@
+{
+  "too_short": "Ce texte semble trop court pour être une offre d'emploi. Collez l'offre complète.",
+  "not_a_job": "Ce texte ne ressemble pas à une offre d'emploi. Collez le texte complet d'une seule offre.",
+  "job_list": "Cette page liste plusieurs offres. Ouvrez celle qui vous intéresse, puis collez son lien ou sa description.",
+  "invalid_url": "Ce lien ne semble pas valide. Vérifiez-le et réessayez.",
+  "paste_instead": "Ce site n'autorise pas la lecture automatique. Ouvrez l'offre, copiez sa description et collez-la ici.",
+  "too_large": "Il y a trop de texte. Collez uniquement la description de l'offre.",
+  "unreadable": "Nous n'avons pas compris ce texte. Essayez de coller de nouveau la description.",
+  "busy": "Jobsmith est très sollicité en ce moment. Réessayez dans environ {{wait}}.",
+  "too_many_requests": "Vous allez un peu vite. Réessayez dans {{wait}}.",
+  "daily_limit": "Vous avez atteint la limite d'aujourd'hui. Réessayez dans {{wait}}.",
+  "capacity": "Jobsmith a atteint sa limite pour aujourd'hui. Réessayez dans {{wait}}.",
+  "bot_check_failed": "Nous n'avons pas pu confirmer que vous êtes une vraie personne. Rechargez la page et réessayez.",
+  "check_unavailable": "La vérification humaine est indisponible pour le moment. Réessayez dans un instant.",
+  "network": "Impossible de joindre le serveur. Vérifiez votre connexion et réessayez.",
+  "not_enough_details": "Ajoutez d'abord au moins un emploi, une formation ou un projet.",
+  "invalid_generate": "Certaines informations sont à corriger. Utilisez Retour pour vérifier chaque page.",
+  "invalid_answer": "Vérifiez la question et vos informations, puis réessayez.",
+  "invalid_feedback": "Écrivez au moins 10 caractères et vérifiez votre adresse e-mail si vous en avez ajouté une.",
+  "write_failed": "Nous n'avons pas réussi à rédiger un bon CV cette fois. Veuillez réessayer.",
+  "answer_failed": "Nous n'avons pas réussi à rédiger une bonne réponse cette fois. Veuillez réessayer.",
+  "feedback_unavailable": "Les commentaires ne sont pas disponibles pour le moment. Réessayez plus tard.",
+  "feedback_failed": "Nous n'avons pas pu envoyer votre message. Veuillez réessayer.",
+  "generic": "Une erreur est survenue. Veuillez réessayer.",
+  "wait": {
+    "second_one": "{{count}} seconde",
+    "second_other": "{{count}} secondes",
+    "minute_one": "{{count}} minute",
+    "minute_other": "{{count}} minutes",
+    "hour_one": "{{count}} heure",
+    "hour_other": "{{count}} heures"
+  }
+}

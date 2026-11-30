@@ -1,0 +1,81 @@
+{
+  "title": "Your resume is ready",
+  "review": "Review before you send. This was written by AI from your details and the job posting, so edit anything that doesn't match what you actually did.",
+  "present": "Present",
+  "tapToCopy": "Tap a detail to copy it",
+  "details": {
+    "email": "Email",
+    "phone": "Phone",
+    "location": "Location",
+    "link": "{{name}} link"
+  },
+  "sections": {
+    "experience": "Experience",
+    "projects": "Projects",
+    "education": "Education"
+  },
+  "actions": {
+    "again": "Write it again",
+    "againBusy": "Writing again...",
+    "edit": "Edit my details",
+    "another": "Apply for another job"
+  },
+  "files": {
+    "title": "Your files",
+    "resume": "Resume PDF",
+    "letterPdf": "Cover letter PDF",
+    "letterTxt": "Cover letter TXT",
+    "copyLetter": "Copy cover letter",
+    "letterCopied": "Cover letter copied",
+    "letterCopyFailed": "Couldn't copy. Use the TXT download instead.",
+    "makeFailed": "Couldn't make that file. Please try again."
+  },
+  "copy": {
+    "action": "Copy: {{what}}",
+    "done": "Copied: {{what}}",
+    "failed": "Couldn't copy. Select the text and copy it by hand.",
+    "what": {
+      "experience": "Experience",
+      "project": "Project",
+      "education": "Education"
+    }
+  },
+  "qa": {
+    "title": "Ask about this application",
+    "intro": "Paste a question from the application form. Answers use only your details and this job.",
+    "label": "Application question",
+    "placeholder": "e.g. Why do you want to work here? (max 100 words)",
+    "limit": "Limit found: {{max}} {{unit}}. The answer will stay under it.",
+    "words": "words",
+    "characters": "characters",
+    "send": "Get answer",
+    "sending": "Writing...",
+    "declined": "Answer this one yourself",
+    "over": "Over the limit of {{max}} {{unit}}",
+    "copy": "Copy",
+    "remove": "Remove this answer",
+    "copied": "Answer copied",
+    "copiedBrackets": "Answer copied. Fill in the [brackets] before you send it."
+  },
+  "feedback": {
+    "title": "Send feedback",
+    "close": "Close",
+    "kindLabel": "Kind of feedback",
+    "bug": "Something's broken",
+    "idea": "An idea",
+    "other": "Something else",
+    "message": "Your message",
+    "messagePlaceholder": "Tell us what happened or what would make Jobsmith better. Please don't include passwords or private details.",
+    "email": "Your email (optional)",
+    "emailPlaceholder": "Only if you'd like a reply",
+    "send": "Send feedback",
+    "sending": "Sending...",
+    "badEmail": "Check your email address, or leave it empty.",
+    "thanks": "Thank you! Your feedback was sent."
+  },
+  "crash": {
+    "title": "Something went wrong",
+    "body": "Reload the page to continue. Your progress is saved in this tab.",
+    "reload": "Reload"
+  }
+}

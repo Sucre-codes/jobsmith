@@ -1,0 +1,120 @@
+{
+  "wizard": {
+    "applyingFor": "Postulando a",
+    "changeJob": "Cambiar empleo",
+    "step": "Paso {{current}} de {{total}}: {{title}}",
+    "steps": {
+      "basics": "Sobre ti",
+      "background": "Tu trayectoria",
+      "skills": "Habilidades y herramientas",
+      "links": "Tus enlaces",
+      "review": "Revisión"
+    },
+    "back": "Atrás",
+    "next": "Siguiente",
+    "name": "Nombre completo",
+    "email": "Correo electrónico",
+    "phone": "Teléfono (opcional)",
+    "location": "Ciudad y país (opcional)",
+    "locationPlaceholder": "Ciudad, País",
+    "usedSaved": "Rellenado con los datos guardados de {{name}}. Revisa cada página antes de generar.",
+    "clearForm": "¿No eres tú? Borrar formulario",
+    "reviewIntro": "Todo está completo. Elige un estilo para tu currículum y Jobsmith lo escribirá para este empleo.",
+    "saveDetails": "Guardar mis datos en este dispositivo",
+    "savedNote": "Guardado solo en este dispositivo: tus datos de contacto, enlaces, idiomas, empleos, estudios y proyectos. Las habilidades y herramientas se eligen de nuevo para cada empleo. Puedes borrarlo todo con el enlace al final de la página.",
+    "generate": "Generar currículum y carta de presentación",
+    "generating": "Escribiendo tu currículum... puede tardar hasta un minuto",
+    "downloading": "Se están descargando tus 3 archivos. Si tu navegador pregunta si permitir varias descargas, elige Permitir.",
+    "downloadFailed": "No pudimos iniciar las descargas automáticamente. Usa los botones de descarga."
+  },
+  "validate": {
+    "email": "Introduce un correo electrónico válido.",
+    "basics": "Introduce tu nombre y un correo electrónico válido.",
+    "required": "Falta completar: {{label}}."
+  },
+  "fields": {
+    "github": { "label": "Perfil de GitHub", "placeholder": "tunombre", "problem": "Revisa tu nombre de usuario de GitHub." },
+    "portfolio": { "label": "Sitio web de portafolio", "placeholder": "tusitio.com", "problem": "Revisa el enlace de tu portafolio." },
+    "linkedin": { "label": "Perfil de LinkedIn", "placeholder": "tunombre", "problem": "Revisa tu nombre de usuario de LinkedIn." },
+    "behance": { "label": "Perfil de Behance", "placeholder": "tunombre", "problem": "Revisa tu nombre de usuario de Behance." },
+    "certifications": { "label": "Certificaciones", "placeholder": "Escribe una y pulsa Intro", "problem": "Revisa tus certificaciones." },
+    "tools": { "label": "Herramientas", "placeholder": "Escribe una y pulsa Intro", "problem": "Revisa tus herramientas." },
+    "spokenLanguages": { "label": "Idiomas que hablas", "placeholder": "p. ej. español, inglés", "problem": "Revisa tus idiomas." },
+    "skills": { "label": "Habilidades", "placeholder": "Escribe una y pulsa Intro", "problem": "Revisa tus habilidades." },
+    "experience": { "label": "Experiencia laboral", "placeholder": "", "problem": "En cada empleo, añade cargo, empresa y fecha de inicio, y comprueba que la fecha de fin no sea anterior al inicio. Elimina los empleos en blanco." },
+    "education": { "label": "Educación", "placeholder": "", "problem": "Cada centro necesita un nombre. Elimina las entradas en blanco." },
+    "projects": { "label": "Proyectos", "placeholder": "", "problem": "Cada proyecto necesita un nombre. Elimina las entradas en blanco." }
+  },
+  "hint": { "prefilled": "Rellenado según el empleo. Pulsa × para quitar lo que no tengas." },
+  "tags": { "remove": "Quitar {{tag}}" },
+  "experience": {
+    "title": "Cargo",
+    "titlePlaceholder": "p. ej. Gerente de marketing",
+    "company": "Empresa",
+    "start": "Fecha de inicio",
+    "end": "Fecha de fin",
+    "current": "Trabajo aquí actualmente",
+    "add": "Añadir un empleo",
+    "item": "Empleo {{n}}"
+  },
+  "education": {
+    "school": "Centro de estudios",
+    "schoolPlaceholder": "p. ej. Tu universidad",
+    "degree": "Titulación o curso",
+    "degreePlaceholder": "p. ej. Grado en Administración",
+    "year": "Año de graduación (o previsto)",
+    "add": "Añadir estudios",
+    "item": "Centro {{n}}"
+  },
+  "projects": {
+    "name": "Nombre del proyecto",
+    "description": "¿De qué trata? (una línea)",
+    "descriptionPlaceholder": "p. ej. Una app móvil para registrar entrenamientos",
+    "link": "Enlace (opcional)",
+    "linkPlaceholder": "tuproyecto.com",
+    "add": "Añadir un proyecto",
+    "item": "Proyecto {{n}}"
+  },
+  "common": {
+    "remove": "Quitar",
+    "month": "Mes",
+    "year": "Año",
+    "selectYear": "Seleccionar año",
+    "monthOf": "{{label}}: mes",
+    "yearOf": "{{label}}: año"
+  },
+  "notice": {
+    "asks": "Este empleo pide {{asked}} de experiencia. Tus empleos suman {{total}}.",
+    "askedYears_one": "{{count}} año o más",
+    "askedYears_other": "{{count}} años o más",
+    "years_one": "{{count}} año",
+    "years_other": "{{count}} años",
+    "months_one": "{{count}} mes",
+    "months_other": "{{count}} meses",
+    "short": "Introduce tus fechas reales, porque las empresas las comprueban. Quedarte un poco corto no siempre te descarta."
+  },
+  "saved": {
+    "title": "¿Usar datos guardados?",
+    "device": "Guardado solo en este dispositivo.",
+    "use": "Usar",
+    "delete": "Borrar",
+    "confirmDelete": "¿Borrar los datos guardados de {{who}}?"
+  },
+  "look": {
+    "title": "Estilo del currículum",
+    "classic": "Clásico",
+    "modern": "Moderno",
+    "compact": "Compacto",
+    "blurb": {
+      "classic": "Encabezado centrado, en blanco y negro. La opción más segura.",
+      "modern": "Alineado a la izquierda con títulos azules.",
+      "compact": "Letra más pequeña, para que las trayectorias largas ocupen menos páginas."
+    },
+    "ats": "Todos los estilos son de texto plano en una sola columna, que los sistemas ATS leen bien.",
+    "preview": "Ver el estilo {{label}}",
+    "sample": "Estilo {{label}} (ejemplo)",
+    "selected": "Seleccionado",
+    "use": "Usar {{label}}",
+    "close": "Cerrar vista previa"
+  }
+}

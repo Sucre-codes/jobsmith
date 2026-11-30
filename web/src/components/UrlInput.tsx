@@ -28,14 +28,14 @@ export default function UrlInput({
 
   return (
     <div>
-      <label htmlFor={id} className="mb-1 block text-sm font-medium text-slate-200">
+      <label htmlFor={id} className="mb-1 block text-sm font-medium text-ink">
         {label}
-        {required && <span className="text-amber-300"> *</span>}
+        {required && <span className="text-warn-text"> *</span>}
       </label>
 
-      <div className="flex overflow-hidden rounded-lg bg-slate-900 ring-1 ring-slate-700 focus-within:ring-indigo-500">
+      <div className="flex overflow-hidden rounded-lg bg-paper ring-1 ring-line focus-within:ring-ember">
         {prefix && (
-          <span className="select-none whitespace-nowrap bg-slate-700 px-3 py-2.5 text-sm text-slate-300">
+          <span className="select-none whitespace-nowrap bg-sunken px-3 py-2.5 text-sm text-soft">
             {shown}
           </span>
         )}
@@ -58,7 +58,7 @@ export default function UrlInput({
           onBlur={() => {
             if (!prefix) onChange(normalizeWebsite(value));
           }}
-          className="min-w-0 flex-1 bg-transparent px-3 py-2.5 text-slate-100 outline-none"
+          className="min-w-0 flex-1 bg-transparent px-3 py-2.5 text-ink outline-none"
         />
       </div>
     </div>

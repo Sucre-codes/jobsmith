@@ -1,0 +1,33 @@
+{
+  "too_short": "Eso parece demasiado corto para ser una descripción de empleo. Pega la oferta completa.",
+  "not_a_job": "Eso no parece una descripción de empleo. Pega el texto completo de una oferta.",
+  "job_list": "Esa página muestra varios empleos. Abre el que quieras y pega su enlace o su descripción.",
+  "invalid_url": "Ese enlace no parece válido. Revísalo e inténtalo de nuevo.",
+  "paste_instead": "Este sitio no permite la lectura automática. Abre el empleo, copia su descripción y pégala aquí.",
+  "too_large": "Es demasiado texto. Pega solo la descripción del empleo.",
+  "unreadable": "No pudimos entender ese texto. Intenta pegar la descripción de nuevo.",
+  "busy": "Jobsmith está ocupado ahora. Inténtalo de nuevo en aproximadamente {{wait}}.",
+  "too_many_requests": "Vas un poco rápido. Inténtalo de nuevo en {{wait}}.",
+  "daily_limit": "Has alcanzado el límite de hoy. Inténtalo de nuevo en {{wait}}.",
+  "capacity": "Jobsmith alcanzó su límite de hoy. Inténtalo de nuevo en {{wait}}.",
+  "bot_check_failed": "No pudimos confirmar que eres una persona real. Recarga la página e inténtalo de nuevo.",
+  "check_unavailable": "La verificación humana no está disponible ahora. Inténtalo en un momento.",
+  "network": "No se pudo conectar con el servidor. Revisa tu conexión e inténtalo de nuevo.",
+  "not_enough_details": "Añade primero al menos un empleo, estudio o proyecto.",
+  "invalid_generate": "Algunos datos necesitan corrección. Usa Atrás para revisar cada página.",
+  "invalid_answer": "Revisa la pregunta y tus datos, e inténtalo de nuevo.",
+  "invalid_feedback": "Escribe al menos 10 caracteres y revisa tu correo electrónico si lo añadiste.",
+  "write_failed": "No pudimos escribir un buen currículum esta vez. Inténtalo de nuevo.",
+  "answer_failed": "No pudimos escribir una buena respuesta esta vez. Inténtalo de nuevo.",
+  "feedback_unavailable": "Los comentarios no están disponibles ahora. Inténtalo más tarde.",
+  "feedback_failed": "No pudimos enviar tu mensaje. Inténtalo de nuevo.",
+  "generic": "Algo salió mal. Inténtalo de nuevo.",
+  "wait": {
+    "second_one": "{{count}} segundo",
+    "second_other": "{{count}} segundos",
+    "minute_one": "{{count}} minuto",
+    "minute_other": "{{count}} minutos",
+    "hour_one": "{{count}} hora",
+    "hour_other": "{{count}} horas"
+  }
+}

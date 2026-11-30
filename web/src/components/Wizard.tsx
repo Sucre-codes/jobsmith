@@ -1,27 +1,28 @@
 import { useEffect, useMemo, useState } from "react";
+import { useTranslation } from "react-i18next";
 import {
   emptyProfile,
   prefillFromAnalysis,
   type FieldKey,
-  type ProfileDraft,
   type GenerateResponse,
-  type QaItem
+  type ProfileDraft,
+  type QaItem,
 } from "@jobsmith/shared";
 import type { Analysis } from "../api";
-import { validateBasics, validateFields } from "../validate";
-import TextField from "./TextField";
-import FieldRenderer from "./FieldRenderer";
-import { saveSession } from "../storage";
-import SavedProfilePicker from "./SavedProfilePicker";
-import { saveProfile, touchProfile, type SavedProfile } from "../saved";
-import { buildRequest, describeGenerateError, generate } from "../generate";
-import Results from "./Results";
 import { saveApplication } from "../application";
+import { buildRequest, describeGenerateError, generate } from "../generate";
 import { downloadAll } from "../pdf/download";
-import TemplatePicker from "./TemplatePicker";
 import { getTemplateId, setTemplateId } from "../pdf/preference";
 import type { TemplateId } from "../pdf/styles";
+import { saveProfile, touchProfile, type SavedProfile } from "../saved";
+import { saveSession } from "../storage";
 import { useToast } from "../toast";
+import { validateBasics, validateFields } from "../validate";
+import FieldRenderer from "./FieldRenderer";
+import Results from "./Results";
+import SavedProfilePicker from "./SavedProfilePicker";
+import TemplatePicker from "./TemplatePicker";
+import TextField from "./TextField";
 
 type Props = {
   analysis: Analysis;
@@ -33,28 +34,33 @@ type Props = {
   onFinish: () => void;
 };
 
-type Step = { id: string; title: string; keys: FieldKey[] };
+type StepId = "basics" | "background" | "skills" | "links" | "review";
+type Step = { id: StepId; keys: FieldKey[] };
 
-const PAGES: { title: string; keys: FieldKey[] }[] = [
-  { title: "Your background", keys: ["experience", "education", "projects"] },
-  { title: "Skills and tools", keys: ["skills", "tools", "certifications", "spokenLanguages"] },
-  { title: "Your links", keys: ["github", "portfolio", "linkedin", "behance"] },
+const PAGES: { id: StepId; keys: FieldKey[] }[] = [
+  { id: "background", keys: ["experience", "education", "projects"] },
+  { id: "skills", keys: ["skills", "tools", "certifications", "spokenLanguages"] },
+  { id: "links", keys: ["github", "portfolio", "linkedin", "behance"] },
 ];
 
-export default function Wizard({ analysis, initialDraft, initialStep,   initialResult, initialQa,onRestart,onFinish }: Props) {
-    const toast = useToast();
+export default function Wizard({
+  analysis,
+  initialDraft,
+  initialStep,
+  initialResult,
+  initialQa,
+  onRestart,
+  onFinish,
+}: Props) {
+  const { t } = useTranslation("form");
+  const toast = useToast();
+
   const steps = useMemo<Step[]>(() => {
     const present = new Set<FieldKey>(analysis.fields.map((f) => f.key));
-    const pages = PAGES.map((p) => ({
-      id: p.title,
-      title: p.title,
-      keys: p.keys.filter((k) => present.has(k)),
-    })).filter((p) => p.keys.length > 0);
-    return [
-      { id: "basics", title: "About you", keys: [] },
-      ...pages,
-      { id: "review", title: "Review", keys: [] },
-    ];
+    const pages = PAGES.map((p) => ({ id: p.id, keys: p.keys.filter((k) => present.has(k)) })).filter(
+      (p) => p.keys.length > 0
+    );
+    return [{ id: "basics", keys: [] }, ...pages, { id: "review", keys: [] }];
   }, [analysis]);
 
   const [draft, setDraft] = useState<ProfileDraft>(
@@ -63,60 +69,31 @@ export default function Wizard({ analysis, initialDraft, initialStep,   initialR
   const [stepIndex, setStepIndex] = useState(() =>
     Math.min(Math.max(initialStep ?? 0, 0), steps.length - 1)
   );
-  const job = { title: analysis.title, company: analysis.company ?? "" };
-
   const [error, setError] = useState<string | null>(null);
   const [usedName, setUsedName] = useState<string | null>(null);
   const [saved, setSaved] = useState(false);
   const [result, setResult] = useState<GenerateResponse | null>(initialResult ?? null);
   const [generating, setGenerating] = useState(false);
   const [genError, setGenError] = useState<string | null>(null);
-  const [template, setTemplate] = useState<TemplateId>(() => getTemplateId());
   const [qa, setQa] = useState<QaItem[]>(() => initialQa ?? []);
+  const [template, setTemplate] = useState<TemplateId>(() => getTemplateId());
 
-      useEffect(() => {
+  useEffect(() => {
     saveSession({ analysis, draft, step: stepIndex, result, qa });
   }, [analysis, draft, stepIndex, result, qa]);
 
-    useEffect(() => {
+  useEffect(() => {
     if (result) saveApplication({ analysis, draft, result, qa });
   }, [analysis, draft, result, qa]);
 
-  const step = steps[stepIndex];
-  const total = steps.length + 1;
-  const current = stepIndex + 2;
-  const pageFields = analysis.fields.filter((f) => step.keys.includes(f.key));
+  const job = { title: analysis.title, company: analysis.company ?? "" };
 
-  function setField<K extends keyof ProfileDraft>(key: K, value: ProfileDraft[K]) {
-    setDraft((d) => ({ ...d, [key]: value }));
-  }
-
-  function setBasics(patch: Partial<ProfileDraft["basics"]>) {
-    setField("basics", { ...draft.basics, ...patch });
-  }
-    function onTemplate(id: TemplateId) {
+  function onTemplate(id: TemplateId) {
     setTemplate(id);
     setTemplateId(id);
   }
 
-    function applySaved(p: SavedProfile) {
-    touchProfile(p.id);
-    setDraft(prefillFromAnalysis(p.draft, analysis.fields));
-    setUsedName(p.draft.basics.name || p.draft.basics.email);
-    setError(null);
-  }
-
-  function clearForm() {
-    setDraft(prefillFromAnalysis(emptyProfile(), analysis.fields));
-    setUsedName(null);
-  }
-
-  function saveDetails() {
-    saveProfile(draft);
-    setSaved(true);
-  }
-
-   async function generateNow(auto: boolean) {
+  async function generateNow(auto: boolean) {
     setGenError(null);
     const built = buildRequest(analysis, draft);
     if (!built.ok) {
@@ -131,18 +108,69 @@ export default function Wizard({ analysis, initialDraft, initialStep,   initialR
       setGenError(describeGenerateError(outcome.error, outcome.retryAfter));
       return;
     }
+
     setResult(outcome.result);
     window.scrollTo({ top: 0 });
 
     if (!auto) return;
     try {
       await downloadAll(outcome.result, job, template);
-      toast.success(
-        "Your files are downloading. ."
-      );
+      toast.success(t("wizard.downloading"));
     } catch {
-      toast.error("We couldn't start the downloads automatically. Use the download buttons.");
+      toast.error(t("wizard.downloadFailed"));
     }
+  }
+
+  if (result) {
+    return (
+      <Results
+        result={result}
+        busy={generating}
+        error={genError}
+        job={job}
+        template={template}
+        analysis={analysis}
+        draft={draft}
+        qa={qa}
+        onQa={setQa}
+        onEdit={() => {
+          setResult(null);
+          setGenError(null);
+        }}
+        onRegenerate={() => generateNow(false)}
+        onRestart={onFinish}
+      />
+    );
+  }
+
+  const step = steps[stepIndex];
+  const total = steps.length + 1;
+  const current = stepIndex + 2;
+  const pageFields = analysis.fields.filter((f) => step.keys.includes(f.key));
+
+  function setField<K extends keyof ProfileDraft>(key: K, value: ProfileDraft[K]) {
+    setDraft((d) => ({ ...d, [key]: value }));
+  }
+
+  function setBasics(patch: Partial<ProfileDraft["basics"]>) {
+    setField("basics", { ...draft.basics, ...patch });
+  }
+
+  function applySaved(p: SavedProfile) {
+    touchProfile(p.id);
+    setDraft(prefillFromAnalysis(p.draft, analysis.fields));
+    setUsedName(p.draft.basics.name || p.draft.basics.email);
+    setError(null);
+  }
+
+  function clearForm() {
+    setDraft(prefillFromAnalysis(emptyProfile(), analysis.fields));
+    setUsedName(null);
+  }
+
+  function saveDetails() {
+    saveProfile(draft);
+    setSaved(true);
   }
 
   function go(to: number) {
@@ -161,49 +189,29 @@ export default function Wizard({ analysis, initialDraft, initialStep,   initialR
     go(stepIndex + 1);
   }
 
-    if (result) {
-    return (
-      <Results
-        result={result}
-        busy={generating}
-        error={genError}
-        template={template}
-        job={job}
-        onEdit={() => {
-          setResult(null);
-          setGenError(null);
-        }}
-        onRegenerate={() => generateNow(false)}
-        onRestart={onFinish}
-        analysis={analysis}
-        draft={draft}
-        qa={qa}
-        onQa={setQa}
-      />
-    );
-  }
+  const showPicker = usedName === null && draft.basics.name === "" && draft.basics.email === "";
 
   return (
-    <div className="w-full max-w-xl rounded-2xl bg-slate-800 p-6 shadow-lg">
+    <div className="w-full max-w-xl rounded-2xl border border-line bg-surface p-5 shadow-lg sm:p-6">
       <div className="mb-4 flex items-start justify-between gap-3">
         <div>
-          <p className="text-xs uppercase tracking-wide text-slate-400">Applying for</p>
-          <p className="font-semibold text-white">
+          <p className="text-xs uppercase tracking-wide text-muted">{t("wizard.applyingFor")}</p>
+          <p className="font-semibold text-ink">
             {analysis.title}
-            {analysis.company ? ` at ${analysis.company}` : ""}
+            {analysis.company ? ` · ${analysis.company}` : ""}
           </p>
         </div>
-        <button onClick={onRestart} className="shrink-0 text-sm text-indigo-300 underline">
-          Change job
+        <button onClick={onRestart} className="shrink-0 text-sm text-ember-text underline">
+          {t("wizard.changeJob")}
         </button>
       </div>
 
-      <p className="text-sm text-slate-400">
-        Step {current} of {total}: {step.title}
+      <p className="text-sm text-muted">
+        {t("wizard.step", { current, total, title: t(`wizard.steps.${step.id}`) })}
       </p>
-      <div className="mb-5 mt-2 h-1.5 w-full rounded-full bg-slate-700">
+      <div className="mb-5 mt-2 h-1.5 w-full rounded-full bg-sunken">
         <div
-          className="h-1.5 rounded-full bg-indigo-500 transition-all"
+          className="h-1.5 rounded-full bg-ember transition-all"
           style={{ width: `${(current / total) * 100}%` }}
         />
       </div>
@@ -211,28 +219,25 @@ export default function Wizard({ analysis, initialDraft, initialStep,   initialR
       <div className="flex flex-col gap-5">
         {step.id === "basics" && (
           <>
-                      {usedName ? (
-              <div className="rounded-lg bg-emerald-500/10 p-3 text-sm text-emerald-200">
-                <p>
-                  Filled from the saved details for {usedName}. Check every page before you
-                  generate.
-                </p>
+            {usedName ? (
+              <div className="rounded-lg bg-ok/10 p-3 text-sm text-ok-text">
+                <p>{t("wizard.usedSaved", { name: usedName })}</p>
                 <button type="button" onClick={clearForm} className="mt-1 underline">
-                  Not you? Clear form
+                  {t("wizard.clearForm")}
                 </button>
               </div>
-            ) : draft.basics.name === "" && draft.basics.email === "" ? (
-              <SavedProfilePicker onUse={applySaved} />
-            ) : null}
+            ) : (
+              showPicker && <SavedProfilePicker onUse={applySaved} />
+            )}
             <TextField
-              label="Full name"
+              label={t("wizard.name")}
               required
               value={draft.basics.name}
               maxLength={100}
               onChange={(v) => setBasics({ name: v })}
             />
             <TextField
-              label="Email"
+              label={t("wizard.email")}
               required
               type="email"
               value={draft.basics.email}
@@ -240,15 +245,15 @@ export default function Wizard({ analysis, initialDraft, initialStep,   initialR
               onChange={(v) => setBasics({ email: v })}
             />
             <TextField
-              label="Phone (optional)"
+              label={t("wizard.phone")}
               type="tel"
               value={draft.basics.phone}
               onChange={(v) => setBasics({ phone: v })}
             />
             <TextField
-              label="City and country (optional)"
+              label={t("wizard.location")}
               value={draft.basics.location}
-              placeholder="e.g. Uyo, Nigeria"
+              placeholder={t("wizard.locationPlaceholder")}
               onChange={(v) => setBasics({ location: v })}
             />
           </>
@@ -264,60 +269,51 @@ export default function Wizard({ analysis, initialDraft, initialStep,   initialR
           />
         ))}
 
-                             {step.id === "review" && (
+        {step.id === "review" && (
           <div className="flex flex-col gap-4">
-            <p className="text-sm text-slate-300">
-              Everything is filled in. Pick a look for your resume, then Jobsmith will write it for
-              this job.
-            </p>
+            <p className="text-sm text-soft">{t("wizard.reviewIntro")}</p>
 
             <TemplatePicker value={template} onChange={onTemplate} />
 
             <button
               type="button"
               onClick={saveDetails}
-              className="rounded-lg bg-slate-700 px-4 py-2.5 text-sm text-slate-100"
+              className="rounded-xl bg-sunken px-4 py-2.5 text-sm text-ink"
             >
-              Save my details 
+              {t("wizard.saveDetails")}
             </button>
-            {saved && (
-              <p className="text-sm text-emerald-300">
-                Saved on this device. You can delete everything with the link at the bottom of the page.
-              </p>
-            )}
+            {saved && <p className="text-sm text-ok-text">{t("wizard.savedNote")}</p>}
 
             <button
               type="button"
               onClick={() => generateNow(true)}
               disabled={generating}
-              className="rounded-lg bg-indigo-500 py-3 font-semibold text-white disabled:opacity-60"
+              className="rounded-xl bg-ember py-3 font-semibold text-white disabled:opacity-60"
             >
-              {generating
-                ? "Writing your resume... this can take up to a minute"
-                : "Generate resume and cover letter"}
+              {generating ? t("wizard.generating") : t("wizard.generate")}
             </button>
-            {genError && <p className="text-sm text-amber-300">{genError}</p>}
+            {genError && <p className="text-sm text-warn-text">{genError}</p>}
           </div>
         )}
       </div>
 
-      {error && <p className="mt-4 text-sm text-amber-300">{error}</p>}
+      {error && <p className="mt-4 text-sm text-warn-text">{error}</p>}
 
       <div className="mt-6 flex gap-3">
         {stepIndex > 0 && (
           <button
             onClick={() => go(stepIndex - 1)}
-            className="rounded-lg bg-slate-700 px-4 py-2.5 text-slate-200"
+            className="rounded-xl bg-sunken px-4 py-2.5 text-ink"
           >
-            Back
+            {t("wizard.back")}
           </button>
         )}
         {stepIndex < steps.length - 1 && (
           <button
             onClick={next}
-            className="flex-1 rounded-lg bg-indigo-500 py-2.5 font-semibold text-white"
+            className="flex-1 rounded-xl bg-ember py-2.5 font-semibold text-white"
           >
-            Next
+            {t("wizard.next")}
           </button>
         )}
       </div>
