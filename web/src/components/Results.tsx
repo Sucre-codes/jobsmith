@@ -2,6 +2,7 @@ import { useTranslation } from "react-i18next";
 import {
   educationLine,
   projectCopy,
+  RESUME_TEXT,
   type GenerateResponse,
   type ProfileDraft,
   type QaItem,
@@ -47,12 +48,11 @@ export default function Results({
   qa,
   onQa,
 }: Props) {
-  const { t, i18n } = useTranslation("results");
-  const lng = i18n.resolvedLanguage ?? "en";
+    const { t } = useTranslation("results");
   const r = result.resume;
 
   const dates = (e: { start: string; end: string; current: boolean }) =>
-    rangeLabel(e.start, e.end, e.current, lng, t("present"));
+    rangeLabel(e.start, e.end, e.current, r.language, RESUME_TEXT[r.language].present);
 
   const experienceText = (e: (typeof r.experience)[number]) =>
     [`${e.title}, ${e.company}`, dates(e), ...e.bullets.map((b) => `- ${b}`)].join("\n");
@@ -134,7 +134,13 @@ export default function Results({
         )}
       </div>
 
-      <QuestionHelper analysis={analysis} draft={draft} items={qa} onChange={onQa} />
+        <QuestionHelper
+        analysis={analysis}
+        draft={draft}
+        items={qa}
+        onChange={onQa}
+        language={r.language}
+      />
 
       <div className="mt-5 flex flex-wrap items-center gap-3">
         <button

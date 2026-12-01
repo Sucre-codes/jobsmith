@@ -24,7 +24,7 @@ export function buildLetterDoc(
     .map((p) => p.trim())
     .filter(Boolean);
   const links = linkParts(r.links);
-  const dateText = date.toLocaleDateString("en-US", {
+  const dateText = date.toLocaleDateString(r.language, {
     year: "numeric",
     month: "long",
     day: "numeric",

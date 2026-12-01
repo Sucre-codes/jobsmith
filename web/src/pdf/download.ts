@@ -15,7 +15,7 @@ export async function makeFile(
   templateId: string
 ): Promise<{ name: string; blob: Blob }> {
   const style = templateById(templateId);
-  const names = fileNames(result.resume.basics.name, job.company, job.title);
+  const names = fileNames(result.resume.basics.name, job.company, job.title, result.resume.language)
 
   switch (kind) {
     case "resume":

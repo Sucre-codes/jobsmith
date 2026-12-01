@@ -116,5 +116,11 @@
     "selected": "Selecionado",
     "use": "Usar {{label}}",
     "close": "Fechar visualização"
+  },
+    "language": {
+    "title": "Idioma do currículo",
+    "detected": "A vaga está em {{language}}. Seu currículo, sua carta e suas respostas serão escritos no idioma que você escolher aqui.",
+    "unsupported": "A vaga parece estar em {{language}}, um idioma em que ainda não conseguimos escrever currículos. Escolha abaixo o idioma mais próximo.",
+    "note": "Escolha o idioma que a empresa espera. Os títulos, as datas, a carta e as respostas o seguem."
   }
 }

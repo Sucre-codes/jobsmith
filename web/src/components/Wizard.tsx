@@ -3,10 +3,12 @@ import { useTranslation } from "react-i18next";
 import {
   emptyProfile,
   prefillFromAnalysis,
+  defaultResumeLang,
   type FieldKey,
   type GenerateResponse,
   type ProfileDraft,
   type QaItem,
+  type ResumeLang
 } from "@jobsmith/shared";
 import type { Analysis } from "../api";
 import { saveApplication } from "../application";
@@ -23,6 +25,7 @@ import Results from "./Results";
 import SavedProfilePicker from "./SavedProfilePicker";
 import TemplatePicker from "./TemplatePicker";
 import TextField from "./TextField";
+import ResumeLanguagePicker from "./ResumeLanguagePicker";
 
 type Props = {
   analysis: Analysis;
@@ -77,6 +80,9 @@ export default function Wizard({
   const [genError, setGenError] = useState<string | null>(null);
   const [qa, setQa] = useState<QaItem[]>(() => initialQa ?? []);
   const [template, setTemplate] = useState<TemplateId>(() => getTemplateId());
+  const [language, setLanguage] = useState<ResumeLang>(
+    () => initialResult?.resume.language ?? defaultResumeLang(analysis.language)
+  );
 
   useEffect(() => {
     saveSession({ analysis, draft, step: stepIndex, result, qa });
@@ -95,7 +101,7 @@ export default function Wizard({
 
   async function generateNow(auto: boolean) {
     setGenError(null);
-    const built = buildRequest(analysis, draft);
+    const built = buildRequest(analysis, draft,language);
     if (!built.ok) {
       setGenError(built.message);
       return;
@@ -272,9 +278,13 @@ export default function Wizard({
         {step.id === "review" && (
           <div className="flex flex-col gap-4">
             <p className="text-sm text-soft">{t("wizard.reviewIntro")}</p>
+              <ResumeLanguagePicker
+              value={language}
+              detected={analysis.language}
+              onChange={setLanguage}
+            />
 
             <TemplatePicker value={template} onChange={onTemplate} />
-
             <button
               type="button"
               onClick={saveDetails}

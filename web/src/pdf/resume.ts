@@ -1,10 +1,11 @@
 import {
+  RESUME_TEXT,
   contactLine,
-  dateRange,
   educationLine,
   skillLines,
   type ResumeDoc,
 } from "@jobsmith/shared";
+import { rangeLabel } from "../dates";
 import type { TemplateStyle } from "./styles";
 
 type Node = Record<string, unknown>;
@@ -21,11 +22,12 @@ export function linkParts(links: ResumeDoc["links"]): Node[] {
 
 export function buildResumeDoc(r: ResumeDoc, s: TemplateStyle): object {
   const width = A4_WIDTH - s.margins[0] - s.margins[2];
+  const L = RESUME_TEXT[r.language];
 
   const heading = (title: string): Node => ({
     stack: [
       {
-        text: title.toUpperCase(),
+        text: title.toLocaleUpperCase(r.language),
         bold: true,
         fontSize: s.headingSize,
         color: s.accent,
@@ -57,7 +59,7 @@ export function buildResumeDoc(r: ResumeDoc, s: TemplateStyle): object {
   const experience: Node[] = r.experience.map((e) => ({
     stack: [
       { text: `${e.title}, ${e.company}`, bold: true, margin: [0, s.entryGap, 0, 0] },
-      { text: dateRange(e.start, e.end, e.current), color: s.muted },
+      { text: rangeLabel(e.start, e.end, e.current, r.language, L.present), color: s.muted },
       ...bullets(e.bullets),
     ],
     unbreakable: true,
@@ -100,11 +102,11 @@ export function buildResumeDoc(r: ResumeDoc, s: TemplateStyle): object {
       ...(links.length > 0
         ? [{ text: links, alignment: s.align, margin: [0, 1, 0, 0] }]
         : []),
-      ...section("Summary", summary),
-      ...section("Experience", experience),
-      ...section("Projects", projects),
-      ...section("Education", education),
-      ...section("Skills", skills),
+      ...section(L.summary, summary),
+      ...section(L.experience, experience),
+      ...section(L.projects, projects),
+      ...section(L.education, education),
+      ...section(L.skills, skills),
     ],
   };
 }

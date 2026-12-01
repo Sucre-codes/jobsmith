@@ -116,5 +116,11 @@
     "selected": "Seleccionado",
     "use": "Usar {{label}}",
     "close": "Cerrar vista previa"
+  },
+    "language": {
+    "title": "Idioma del currículum",
+    "detected": "La oferta está en {{language}}. Tu currículum, tu carta de presentación y tus respuestas se escribirán en el idioma que elijas aquí.",
+    "unsupported": "La oferta parece estar en {{language}}, un idioma en el que aún no podemos escribir currículums. Elige abajo el idioma más cercano.",
+    "note": "Elige el idioma que espera la empresa. Los títulos, las fechas, la carta y las respuestas lo siguen."
   }
 }

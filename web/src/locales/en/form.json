@@ -116,5 +116,11 @@
     "selected": "Selected",
     "use": "Use {{label}}",
     "close": "Close preview"
+  },
+    "language": {
+    "title": "Resume language",
+    "detected": "The job post is in {{language}}. Your resume, cover letter and answers will be written in the language you pick here.",
+    "unsupported": "The job post seems to be in {{language}}, which we can't write resumes in yet. Pick the closest language below.",
+    "note": "Pick the language the employer expects. Headings, dates, the cover letter and answers all follow it."
   }
 }

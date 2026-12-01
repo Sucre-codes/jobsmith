@@ -14,6 +14,63 @@ export const FIELD_CATALOG = [
   "projects",
 ] as const;
 
+export const RESUME_CODES = ["en", "es", "fr", "pt", "de", "it", "nl", "pl", "tr", "id"] as const;
+
+export type ResumeLang = (typeof RESUME_CODES)[number];
+
+export const RESUME_LANGS: { code: ResumeLang; name: string; english: string }[] = [
+  { code: "en", name: "English", english: "English" },
+  { code: "es", name: "Español", english: "Spanish" },
+  { code: "fr", name: "Français", english: "French" },
+  { code: "pt", name: "Português", english: "Portuguese" },
+  { code: "de", name: "Deutsch", english: "German" },
+  { code: "it", name: "Italiano", english: "Italian" },
+  { code: "nl", name: "Nederlands", english: "Dutch" },
+  { code: "pl", name: "Polski", english: "Polish" },
+  { code: "tr", name: "Türkçe", english: "Turkish" },
+  { code: "id", name: "Bahasa Indonesia", english: "Indonesian" },
+];
+
+export function isResumeLang(code: string): code is ResumeLang {
+  return (RESUME_CODES as readonly string[]).includes(code);
+}
+
+export function defaultResumeLang(detected: string): ResumeLang {
+  return isResumeLang(detected) ? detected : "en";
+}
+
+export function languageEnglishName(code: ResumeLang): string {
+  return RESUME_LANGS.find((l) => l.code === code)?.english ?? "English";
+}
+
+type ResumeWords = {
+  summary: string;
+  experience: string;
+  projects: string;
+  education: string;
+  skills: string;
+  tools: string;
+  certifications: string;
+  languages: string;
+  present: string;
+  closing: string;
+  fileResume: string;
+  fileLetter: string;
+};
+
+export const RESUME_TEXT: Record<ResumeLang, ResumeWords> = {
+  en: { summary: "Summary", experience: "Experience", projects: "Projects", education: "Education", skills: "Skills", tools: "Tools", certifications: "Certifications", languages: "Languages", present: "Present", closing: "Sincerely,", fileResume: "Resume", fileLetter: "Cover-Letter" },
+  es: { summary: "Resumen", experience: "Experiencia", projects: "Proyectos", education: "Educación", skills: "Habilidades", tools: "Herramientas", certifications: "Certificaciones", languages: "Idiomas", present: "Actualidad", closing: "Atentamente,", fileResume: "Curriculum", fileLetter: "Carta-de-Presentacion" },
+  fr: { summary: "Profil", experience: "Expérience", projects: "Projets", education: "Formation", skills: "Compétences", tools: "Outils", certifications: "Certifications", languages: "Langues", present: "Présent", closing: "Cordialement,", fileResume: "CV", fileLetter: "Lettre-de-Motivation" },
+  pt: { summary: "Resumo", experience: "Experiência", projects: "Projetos", education: "Formação", skills: "Habilidades", tools: "Ferramentas", certifications: "Certificações", languages: "Idiomas", present: "Atual", closing: "Atenciosamente,", fileResume: "Curriculo", fileLetter: "Carta-de-Apresentacao" },
+  de: { summary: "Profil", experience: "Berufserfahrung", projects: "Projekte", education: "Ausbildung", skills: "Kenntnisse", tools: "Tools", certifications: "Zertifikate", languages: "Sprachen", present: "heute", closing: "Mit freundlichen Grüßen", fileResume: "Lebenslauf", fileLetter: "Anschreiben" },
+  it: { summary: "Profilo", experience: "Esperienza", projects: "Progetti", education: "Istruzione", skills: "Competenze", tools: "Strumenti", certifications: "Certificazioni", languages: "Lingue", present: "Presente", closing: "Cordiali saluti,", fileResume: "CV", fileLetter: "Lettera-di-Presentazione" },
+  nl: { summary: "Profiel", experience: "Werkervaring", projects: "Projecten", education: "Opleiding", skills: "Vaardigheden", tools: "Tools", certifications: "Certificaten", languages: "Talen", present: "heden", closing: "Met vriendelijke groet,", fileResume: "CV", fileLetter: "Motivatiebrief" },
+  pl: { summary: "Profil", experience: "Doświadczenie", projects: "Projekty", education: "Wykształcenie", skills: "Umiejętności", tools: "Narzędzia", certifications: "Certyfikaty", languages: "Języki", present: "obecnie", closing: "Z poważaniem,", fileResume: "CV", fileLetter: "List-motywacyjny" },
+  tr: { summary: "Özet", experience: "Deneyim", projects: "Projeler", education: "Eğitim", skills: "Beceriler", tools: "Araçlar", certifications: "Sertifikalar", languages: "Diller", present: "Devam ediyor", closing: "Saygılarımla,", fileResume: "Ozgecmis", fileLetter: "On-Yazi" },
+  id: { summary: "Ringkasan", experience: "Pengalaman", projects: "Proyek", education: "Pendidikan", skills: "Keahlian", tools: "Alat", certifications: "Sertifikasi", languages: "Bahasa", present: "Sekarang", closing: "Hormat saya,", fileResume: "CV", fileLetter: "Surat-Lamaran" },
+};
+
 export const ROLE_TYPES = [
   "software",
   "data",
@@ -35,6 +92,7 @@ export const JobAnalysis = z.object({
   company: z.string().optional(),
   roleType: z.enum(ROLE_TYPES),
  yearsRequired: z.number().nullable(),
+   language: z.string().default("und"),
    jobText: z.string(),
   fields: z.array(
     z.object({
@@ -55,6 +113,7 @@ export const AiReading = z.object({
   company: z.string().optional(),
   roleType: z.enum(ROLE_TYPES),
   yearsRequired: z.number().int().min(0).max(40).nullable().catch(null),
+  language: z.string().trim().toLowerCase().transform((s) => s.slice(0, 2)).catch("und"),
   skills: Options,
   tools: Options,
   certifications: Options,
@@ -338,6 +397,7 @@ export const GenerateRequest = z.object({
     keywords: z.array(z.string().trim().min(1).max(60)).max(50).default([]),
   }),
   profile: Profile,
+  language: z.enum(RESUME_CODES).default("en"),
 });
 
 export type GenerateRequest = z.infer<typeof GenerateRequest>;
@@ -359,6 +419,7 @@ export type AiWriting = z.infer<typeof AiWriting>;
 
 export const ResumeDoc = z.object({
   basics: Basics,
+  language: z.enum(RESUME_CODES).default("en"),
   links: z.array(z.object({ label: z.string(), url: z.string() })),
   summary: z.string(),
   experience: z.array(
@@ -415,11 +476,12 @@ export function educationLine(e: { school: string; degree: string; year: string 
 }
 
 export function skillLines(r: ResumeDoc): string[] {
+  const w = RESUME_TEXT[r.language];
   const lines: string[] = [];
-  if (r.skills.length > 0) lines.push(`Skills: ${r.skills.join(", ")}`);
-  if (r.tools.length > 0) lines.push(`Tools: ${r.tools.join(", ")}`);
-  if (r.certifications.length > 0) lines.push(`Certifications: ${r.certifications.join(", ")}`);
-  if (r.spokenLanguages.length > 0) lines.push(`Languages: ${r.spokenLanguages.join(", ")}`);
+  if (r.skills.length > 0) lines.push(`${w.skills}: ${r.skills.join(", ")}`);
+  if (r.tools.length > 0) lines.push(`${w.tools}: ${r.tools.join(", ")}`);
+  if (r.certifications.length > 0) lines.push(`${w.certifications}: ${r.certifications.join(", ")}`);
+  if (r.spokenLanguages.length > 0) lines.push(`${w.languages}: ${r.spokenLanguages.join(", ")}`);
   return lines;
 }
 
@@ -433,15 +495,22 @@ function safeName(s: string): string {
     .replace(/-+$/g, "");
 }
 
-export function fileNames(name: string, company: string, jobTitle: string) {
+export function fileNames(
+  name: string,
+  company: string,
+  jobTitle: string,
+  lang: ResumeLang = "en"
+) {
   const who = safeName(name) || "Candidate";
   const where = safeName(company) || safeName(jobTitle) || "Job";
+  const w = RESUME_TEXT[lang];
   return {
-    resumePdf: `${who}-Resume-${where}.pdf`,
-    letterPdf: `${who}-Cover-Letter-${where}.pdf`,
-    letterTxt: `${who}-Cover-Letter-${where}.txt`,
+    resumePdf: `${who}-${w.fileResume}-${where}.pdf`,
+    letterPdf: `${who}-${w.fileLetter}-${where}.pdf`,
+    letterTxt: `${who}-${w.fileLetter}-${where}.txt`,
   };
 }
+
 export function experienceCopy(e: ResumeDoc["experience"][number]): string {
   return [
     `${e.title}, ${e.company}`,

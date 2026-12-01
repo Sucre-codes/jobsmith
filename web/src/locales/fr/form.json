@@ -116,5 +116,11 @@
     "selected": "Sélectionné",
     "use": "Utiliser {{label}}",
     "close": "Fermer l'aperçu"
+  },
+    "language": {
+    "title": "Langue du CV",
+    "detected": "L'offre est en {{language}}. Votre CV, votre lettre de motivation et vos réponses seront rédigés dans la langue choisie ici.",
+    "unsupported": "L'offre semble être en {{language}}, une langue dans laquelle nous ne pouvons pas encore rédiger de CV. Choisissez ci-dessous la langue la plus proche.",
+    "note": "Choisissez la langue attendue par l'employeur. Les titres, les dates, la lettre et les réponses la suivent."
   }
 }

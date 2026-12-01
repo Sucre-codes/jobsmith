@@ -4,6 +4,7 @@ import {
   emptyProfile,
   type GenerateRequest,
   type ProfileDraft,
+  type ResumeLang
 } from "@jobsmith/shared";
 import { type Analysis } from "./api";
 import { postWithPass } from "./http";
@@ -15,7 +16,8 @@ export function describeGenerateError(error: string, retryAfter?: number): strin
 
 export function buildRequest(
   analysis: Analysis,
-  draft: ProfileDraft
+  draft: ProfileDraft,
+  language: ResumeLang
 ): { ok: true; request: GenerateRequest } | { ok: false; message: string } {
   const source = draft as unknown as Record<string, unknown>;
   const copy: Record<string, unknown> = { ...emptyProfile(), basics: draft.basics };
@@ -43,6 +45,7 @@ export function buildRequest(
         roleType: analysis.roleType,
         keywords,
       },
+      language,
       profile,
     },
   };

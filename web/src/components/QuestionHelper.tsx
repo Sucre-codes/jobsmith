@@ -7,6 +7,7 @@ import {
   parseLimit,
   type ProfileDraft,
   type QaItem,
+  type ResumeLang
 } from "@jobsmith/shared";
 import { askQuestion, describeAnswerError } from "../answer";
 import type { Analysis } from "../api";
@@ -17,6 +18,7 @@ import { useToast } from "../toast";
 type Props = {
   analysis: Analysis;
   draft: ProfileDraft;
+  language: ResumeLang;
   items: QaItem[];
   onChange: (items: QaItem[]) => void;
 };
@@ -36,7 +38,7 @@ function highlight(text: string): ReactNode[] {
   );
 }
 
-export default function QuestionHelper({ analysis, draft, items, onChange }: Props) {
+export default function QuestionHelper({ analysis, draft, language ,items, onChange }: Props) {
   const { t } = useTranslation("results");
   const toast = useToast();
   const [question, setQuestion] = useState("");
@@ -49,7 +51,7 @@ export default function QuestionHelper({ analysis, draft, items, onChange }: Pro
   async function send() {
     if (!canSend) return;
 
-    const built = buildRequest(analysis, draft);
+    const built = buildRequest(analysis, draft,language);
     if (!built.ok) {
       toast.error(built.message);
       return;
