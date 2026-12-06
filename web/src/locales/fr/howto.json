@@ -1,0 +1,52 @@
+{
+  "modal": {
+    "title": "Comment utiliser Jobsmith",
+    "stepOf": "Étape {{current}} sur {{total}}",
+    "prev": "Précédent",
+    "next": "Suivant",
+    "done": "Terminé",
+    "close": "Fermer",
+    "fullGuide": "Pas clair ? Lisez le guide complet",
+    "goTo": "Aller à l'étape {{n}}"
+  },
+  "device": { "label": "Afficher sur", "laptop": "Ordinateur", "phone": "Téléphone" },
+  "page": {
+    "title": "Comment utiliser Jobsmith",
+    "intro": "Jobsmith transforme une offre d'emploi en CV et en lettre de motivation en cinq étapes. Choisissez un appareil pour voir à quoi ressemble chaque étape.",
+    "showOn": "Afficher sur",
+    "tip": "Astuce :",
+    "start": "Commencer"
+  },
+  "steps": {
+    "paste": {
+      "title": "Collez l'offre",
+      "short": "Copiez la description du poste ou collez un lien. Si un site bloque la lecture du lien, collez le texte.",
+      "detail": "Ouvrez l'offre, copiez sa description et collez-la dans le champ. Vous pouvez aussi coller le lien : Jobsmith lira la page pour vous. Certains sites ne le permettent pas ; on vous demandera alors de coller le texte.",
+      "tip": "Une courte vérification humaine apparaît la première fois. Touchez-la une fois, et c'est bon."
+    },
+    "details": {
+      "title": "Ajoutez vos informations",
+      "short": "Renseignez vos coordonnées, emplois, formations et compétences. Les compétences demandées par l'offre vous sont suggérées.",
+      "detail": "Quelques pages courtes demandent votre nom, votre parcours, votre formation et vos liens. Seuls les champs utiles pour cette offre s'affichent. Les compétences et outils de l'offre sont pré-remplis : retirez ceux que vous n'avez pas.",
+      "tip": "Saisissez vos vraies dates. Les employeurs les vérifient, et Jobsmith vous montre comment votre expérience se compare à celle demandée."
+    },
+    "style": {
+      "title": "Choisissez un style et une langue",
+      "short": "Choisissez l'un des six styles de CV et la langue de rédaction. Nous détectons la langue de l'offre pour vous.",
+      "detail": "Sur la dernière page, vous choisissez l'apparence du CV et la langue dans laquelle il est rédigé. Tous les styles sont du texte simple et lisible par les logiciels de suivi des candidatures. Touchez la loupe d'un style pour voir un exemple.",
+      "tip": "Gardez la langue de l'offre, sauf si l'employeur en demande une autre."
+    },
+    "download": {
+      "title": "Générez et téléchargez",
+      "short": "Appuyez sur Générer. Votre CV et votre lettre sont rédigés et téléchargés automatiquement.",
+      "detail": "Jobsmith rédige le CV et la lettre de motivation à partir de vos informations et de l'offre, puis télécharge trois fichiers : le CV en PDF, et la lettre en PDF et en texte brut. Si un téléchargement est bloqué, utilisez les boutons de fichier.",
+      "tip": "Relisez tout avant d'envoyer. Le texte est rédigé par une IA : corrigez ce qui ne correspond pas à ce que vous avez réellement fait."
+    },
+    "copy": {
+      "title": "Copiez vos infos et posez vos questions",
+      "short": "Touchez une information pour la copier dans un formulaire, et collez les questions du formulaire pour obtenir des réponses prêtes.",
+      "detail": "La page de résultats permet de copier votre e-mail, votre téléphone, vos liens et chaque emploi d'un seul geste. Collez une question d'un formulaire de candidature et Jobsmith rédige une réponse à partir de vos informations et de l'offre. Questions et réponses restent sur cet appareil jusqu'à ce que vous commenciez une autre candidature.",
+      "tip": "Les réponses affichent des [crochets] là où il manque une information que vous seul connaissez, comme un salaire. Complétez-les avant de coller."
+    }
+  }
+}

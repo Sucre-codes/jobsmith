@@ -1,0 +1,52 @@
+{
+  "modal": {
+    "title": "How to use Jobsmith",
+    "stepOf": "Step {{current}} of {{total}}",
+    "prev": "Previous",
+    "next": "Next",
+    "done": "Done",
+    "close": "Close",
+    "fullGuide": "Not clear? Read the full guide",
+    "goTo": "Go to step {{n}}"
+  },
+  "device": { "label": "Show on", "laptop": "Laptop", "phone": "Phone" },
+  "page": {
+    "title": "How to use Jobsmith",
+    "intro": "Jobsmith turns a job post into a resume and a cover letter in five steps. Choose a device to see how each step looks.",
+    "showOn": "Show on",
+    "tip": "Tip:",
+    "start": "Start now"
+  },
+  "steps": {
+    "paste": {
+      "title": "Paste the job",
+      "short": "Copy the job description, or paste a link to it. If a site blocks link reading, paste the text instead.",
+      "detail": "Open the job post, copy its description, and paste it into the box. You can also paste the link, and Jobsmith will read the page for you. Some sites don't allow that, and then you'll be asked to paste the text instead.",
+      "tip": "A short human check appears the first time. Tap it once and you're through."
+    },
+    "details": {
+      "title": "Add your details",
+      "short": "Fill in your contact details, jobs, education and skills. The skills the job asks for are suggested for you.",
+      "detail": "A few short pages ask for your name, work history, education and links. Only the fields this job needs are shown. Skills and tools from the job are pre-filled: remove any you don't have.",
+      "tip": "Enter your real dates. Employers check them, and Jobsmith shows how your experience compares with what the job asks for."
+    },
+    "style": {
+      "title": "Choose a look and a language",
+      "short": "Pick one of six resume looks and the language it's written in. We detect the job's language for you.",
+      "detail": "On the last page you choose how the resume looks and which language it is written in. Every look is plain, readable text that applicant tracking systems can read. Tap the magnifier on a look to preview a sample.",
+      "tip": "Use the language of the job post, unless the employer asks for another."
+    },
+    "download": {
+      "title": "Generate and download",
+      "short": "Press Generate. Your resume and cover letter are written and downloaded for you.",
+      "detail": "Jobsmith writes the resume and the cover letter from your details and the job post, then downloads three files: the resume as a PDF, and the cover letter as a PDF and as plain text. If a download is blocked, use the file buttons.",
+      "tip": "Read everything before you send it. It's written by AI, so fix anything that doesn't match what you actually did."
+    },
+    "copy": {
+      "title": "Copy details and ask questions",
+      "short": "Tap any detail to copy it into forms, and paste form questions to get ready answers.",
+      "detail": "The results page lets you copy your email, phone, links and each job with one tap. Paste a question from an application form and Jobsmith writes an answer from your details and the job. Questions and answers stay on this device until you start another application.",
+      "tip": "Answers show [brackets] where they need something only you know, like a salary. Fill those in before you paste."
+    }
+  }
+}

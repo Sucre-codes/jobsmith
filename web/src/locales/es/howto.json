@@ -1,0 +1,52 @@
+{
+  "modal": {
+    "title": "Cómo usar Jobsmith",
+    "stepOf": "Paso {{current}} de {{total}}",
+    "prev": "Anterior",
+    "next": "Siguiente",
+    "done": "Listo",
+    "close": "Cerrar",
+    "fullGuide": "¿No queda claro? Lee la guía completa",
+    "goTo": "Ir al paso {{n}}"
+  },
+  "device": { "label": "Ver en", "laptop": "Portátil", "phone": "Teléfono" },
+  "page": {
+    "title": "Cómo usar Jobsmith",
+    "intro": "Jobsmith convierte una oferta de empleo en un currículum y una carta de presentación en cinco pasos. Elige un dispositivo para ver cómo se ve cada paso.",
+    "showOn": "Ver en",
+    "tip": "Consejo:",
+    "start": "Empezar ahora"
+  },
+  "steps": {
+    "paste": {
+      "title": "Pega el empleo",
+      "short": "Copia la descripción del empleo o pega un enlace. Si un sitio bloquea la lectura del enlace, pega el texto.",
+      "detail": "Abre la oferta, copia su descripción y pégala en el cuadro. También puedes pegar el enlace y Jobsmith leerá la página por ti. Algunos sitios no lo permiten; entonces te pediremos que pegues el texto.",
+      "tip": "La primera vez aparece una breve verificación humana. Tócala una vez y listo."
+    },
+    "details": {
+      "title": "Añade tus datos",
+      "short": "Completa tus datos de contacto, empleos, estudios y habilidades. Te sugerimos las habilidades que pide el empleo.",
+      "detail": "Unas pocas páginas breves piden tu nombre, tu historial laboral, tus estudios y tus enlaces. Solo se muestran los campos que necesita este empleo. Las habilidades y herramientas del empleo vienen rellenadas: quita las que no tengas.",
+      "tip": "Escribe tus fechas reales. Las empresas las comprueban, y Jobsmith te muestra cómo se compara tu experiencia con lo que pide el empleo."
+    },
+    "style": {
+      "title": "Elige un estilo y un idioma",
+      "short": "Elige uno de seis estilos de currículum y el idioma en que se escribe. Detectamos el idioma del empleo por ti.",
+      "detail": "En la última página eliges el aspecto del currículum y el idioma en que se redacta. Todos los estilos son texto claro y legible para los sistemas de seguimiento de candidatos. Toca la lupa de un estilo para ver un ejemplo.",
+      "tip": "Usa el idioma de la oferta, salvo que la empresa pida otro."
+    },
+    "download": {
+      "title": "Genera y descarga",
+      "short": "Pulsa Generar. Tu currículum y tu carta se escriben y se descargan solos.",
+      "detail": "Jobsmith escribe el currículum y la carta de presentación a partir de tus datos y de la oferta, y descarga tres archivos: el currículum en PDF y la carta en PDF y en texto sin formato. Si se bloquea una descarga, usa los botones de archivo.",
+      "tip": "Léelo todo antes de enviarlo. Lo escribe una IA, así que corrige lo que no coincida con lo que realmente hiciste."
+    },
+    "copy": {
+      "title": "Copia datos y haz preguntas",
+      "short": "Toca cualquier dato para copiarlo en los formularios y pega las preguntas del formulario para obtener respuestas listas.",
+      "detail": "La página de resultados te deja copiar tu correo, teléfono, enlaces y cada empleo con un toque. Pega una pregunta de un formulario de postulación y Jobsmith escribe una respuesta con tus datos y el empleo. Las preguntas y respuestas se quedan en este dispositivo hasta que empieces otra postulación.",
+      "tip": "Las respuestas muestran [corchetes] donde falta algo que solo tú sabes, como un salario. Complétalos antes de pegar."
+    }
+  }
+}

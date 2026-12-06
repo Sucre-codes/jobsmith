@@ -10,6 +10,7 @@ import FeedbackDialog from "./FeedbackDialog";
 import LanguageSwitcher from "./LanguageSwitcher";
 import Logo from "./Logo";
 import ThemeToggle from "./ThemeToggle";
+import HowToModal from "./HowToModal";
 
 function navClass({ isActive }: { isActive: boolean }): string {
   return `rounded-lg px-3 py-2 text-sm ${
@@ -18,12 +19,14 @@ function navClass({ isActive }: { isActive: boolean }): string {
 }
 
 const footerLink = "underline-offset-4 hover:text-ink hover:underline";
+const navButton = "rounded-lg px-3 py-2 text-sm text-soft hover:bg-sunken hover:text-ink";
 
 export default function Shell() {
   const { t } = useTranslation(["common", "pages"]);
   const { pathname } = useLocation();
   const [menuOpen, setMenuOpen] = useState(false);
   const [feedbackOpen, setFeedbackOpen] = useState(false);
+  const [howToOpen, setHowToOpen] = useState(false);
 
   useEffect(() => {
     setMenuOpen(false);
@@ -46,6 +49,8 @@ export default function Shell() {
       .querySelector('meta[name="description"]')
       ?.setAttribute("content", t("common:meta.description"));
   }, [pathname, t]);
+
+  
 
   function getScreen(): string {
     return pathname === "/" ? getScreenLabel() || "home" : pathname.slice(1);
@@ -75,9 +80,9 @@ export default function Shell() {
 
         <div className="flex items-center gap-1">
           <nav className="hidden items-center gap-1 sm:flex" aria-label={t("nav.main")}>
-            <NavLink to="/how-to-use" className={navClass}>
+              <button type="button" onClick={() => setHowToOpen(true)} className={navButton}>
               {t("nav.howTo")}
-            </NavLink>
+            </button>
             <NavLink to="/about" className={navClass}>
               {t("nav.about")}
             </NavLink>
@@ -107,9 +112,16 @@ export default function Shell() {
           aria-label={t("nav.main")}
           className="mx-4 mb-2 flex flex-col rounded-xl border border-line bg-surface p-2 sm:hidden"
         >
-          <NavLink to="/how-to-use" className={navClass}>
+                    <button
+            type="button"
+            onClick={() => {
+              setMenuOpen(false);
+              setHowToOpen(true);
+            }}
+            className={`${navButton} text-start`}
+          >
             {t("nav.howTo")}
-          </NavLink>
+          </button>
           <NavLink to="/about" className={navClass}>
             {t("nav.about")}
           </NavLink>
@@ -122,6 +134,9 @@ export default function Shell() {
 
       <footer className="mx-auto w-full max-w-5xl px-4 pb-8 pt-4 text-xs text-faint">
         <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 border-t border-line pt-4">
+          <Link to="/how-to-use" className={footerLink}>
+            {t("nav.howTo")}
+          </Link>
           <Link to="/about" className={footerLink}>
             {t("nav.about")}
           </Link>
@@ -142,12 +157,15 @@ export default function Shell() {
           {t("footer.note")} {t("footer.rights", { year: new Date().getFullYear() })}
         </p>
       </footer>
+      
 
       <FeedbackDialog
         open={feedbackOpen}
         onClose={() => setFeedbackOpen(false)}
         getScreen={getScreen}
       />
+
+      <HowToModal open={howToOpen} onClose={() => setHowToOpen(false)} />
     </div>
   );
 }

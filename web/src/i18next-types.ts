@@ -5,6 +5,7 @@ import type form from "./locales/en/form.json";
 import type pages from "./locales/en/pages.json";
 import type tool from "./locales/en/tool.json";
 import type results from "./locales/en/results.json";
+import type howto from "./locales/en/howto.json";
 
 declare module "i18next" {
   interface CustomTypeOptions {
@@ -16,6 +17,7 @@ declare module "i18next" {
       pages: typeof pages;
       tool: typeof tool;
       results: typeof results;
+      howto: typeof howto;
     };
   }
 }

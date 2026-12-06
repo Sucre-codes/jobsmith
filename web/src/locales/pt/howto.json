@@ -1,0 +1,52 @@
+{
+  "modal": {
+    "title": "Como usar o Jobsmith",
+    "stepOf": "Etapa {{current}} de {{total}}",
+    "prev": "Anterior",
+    "next": "Avançar",
+    "done": "Concluir",
+    "close": "Fechar",
+    "fullGuide": "Ficou confuso? Leia o guia completo",
+    "goTo": "Ir para a etapa {{n}}"
+  },
+  "device": { "label": "Ver em", "laptop": "Notebook", "phone": "Celular" },
+  "page": {
+    "title": "Como usar o Jobsmith",
+    "intro": "O Jobsmith transforma uma vaga em um currículo e uma carta de apresentação em cinco etapas. Escolha um dispositivo para ver como cada etapa aparece.",
+    "showOn": "Ver em",
+    "tip": "Dica:",
+    "start": "Começar agora"
+  },
+  "steps": {
+    "paste": {
+      "title": "Cole a vaga",
+      "short": "Copie a descrição da vaga ou cole um link. Se um site bloquear a leitura do link, cole o texto.",
+      "detail": "Abra a vaga, copie a descrição e cole na caixa. Você também pode colar o link e o Jobsmith lê a página para você. Alguns sites não permitem isso; nesse caso, pediremos que você cole o texto.",
+      "tip": "Na primeira vez aparece uma verificação humana rápida. Toque nela uma vez e pronto."
+    },
+    "details": {
+      "title": "Adicione seus dados",
+      "short": "Preencha seus dados de contato, empregos, formação e habilidades. Sugerimos as habilidades que a vaga pede.",
+      "detail": "Algumas páginas curtas pedem seu nome, seu histórico profissional, sua formação e seus links. Só aparecem os campos de que esta vaga precisa. As habilidades e ferramentas da vaga vêm preenchidas: remova as que você não tem.",
+      "tip": "Informe suas datas reais. As empresas conferem, e o Jobsmith mostra como sua experiência se compara ao que a vaga pede."
+    },
+    "style": {
+      "title": "Escolha um estilo e um idioma",
+      "short": "Escolha um dos seis estilos de currículo e o idioma em que ele é escrito. Detectamos o idioma da vaga para você.",
+      "detail": "Na última página você escolhe a aparência do currículo e o idioma em que ele é escrito. Todos os estilos são texto simples, legível pelos sistemas de acompanhamento de candidatos. Toque na lupa de um estilo para ver um exemplo.",
+      "tip": "Use o idioma da vaga, a não ser que a empresa peça outro."
+    },
+    "download": {
+      "title": "Gere e baixe",
+      "short": "Toque em Gerar. Seu currículo e sua carta são escritos e baixados automaticamente.",
+      "detail": "O Jobsmith escreve o currículo e a carta de apresentação a partir dos seus dados e da vaga e baixa três arquivos: o currículo em PDF e a carta em PDF e em texto simples. Se um download for bloqueado, use os botões de arquivo.",
+      "tip": "Leia tudo antes de enviar. O texto é escrito por uma IA, então corrija o que não corresponder ao que você realmente fez."
+    },
+    "copy": {
+      "title": "Copie dados e faça perguntas",
+      "short": "Toque em qualquer dado para copiá-lo para formulários e cole as perguntas do formulário para obter respostas prontas.",
+      "detail": "A página de resultados permite copiar seu e-mail, telefone, links e cada emprego com um toque. Cole uma pergunta de um formulário de candidatura e o Jobsmith escreve uma resposta com seus dados e a vaga. As perguntas e respostas ficam neste dispositivo até você começar outra candidatura.",
+      "tip": "As respostas mostram [colchetes] onde falta algo que só você sabe, como um salário. Preencha antes de colar."
+    }
+  }
+}

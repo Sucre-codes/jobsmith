@@ -22,15 +22,6 @@ export function AboutPage() {
   );
 }
 
-export function HowToUsePage() {
-  const { t } = useTranslation("pages");
-  return (
-    <Page title={t("howTo.title")}>
-      <p>{t("howTo.soon")}</p>
-    </Page>
-  );
-}
-
 export function PrivacyPage() {
   const { t } = useTranslation("pages");
   return (

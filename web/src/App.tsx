@@ -1,9 +1,9 @@
 import { Route, Routes } from "react-router-dom";
 import Shell from "./components/Shell";
 import Home from "./pages/Home";
+import HowToUsePage from "./pages/HowToUsePage";
 import {
   AboutPage,
-  HowToUsePage,
   NotFoundPage,
   PrivacyPage,
   TermsPage,
