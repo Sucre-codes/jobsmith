@@ -100,17 +100,23 @@
     "delete": "Delete",
     "confirmDelete": "Delete the saved details for {{who}}?"
   },
-  "look": {
+   "look": {
     "title": "Resume look",
     "classic": "Classic",
     "modern": "Modern",
+    "executive": "Executive",
+    "bold": "Bold",
+    "fresh": "Fresh",
     "compact": "Compact",
     "blurb": {
-      "classic": "Centered header, black and white. The safest choice.",
-      "modern": "Left-aligned with blue headings.",
+      "classic": "Centered header in black and white. The safest choice.",
+      "modern": "Blue accents and contact icons, left-aligned.",
+      "executive": "A dark navy header band with clean section lines.",
+      "bold": "A large name with orange section bars.",
+      "fresh": "Centered header with teal section labels.",
       "compact": "Smaller type, so longer careers fit on fewer pages."
     },
-    "ats": "Every look is single-column plain text, which ATS software reads well.",
+    "ats": "Every look uses real, selectable text in a single reading order, which ATS software reads well.",
     "preview": "Preview {{label}} look",
     "sample": "{{label}} look (sample)",
     "selected": "Selected",

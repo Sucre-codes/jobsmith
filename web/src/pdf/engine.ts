@@ -25,7 +25,19 @@ export function loadPdfMake(): Promise<PdfMake> {
   return ready;
 }
 
+function deepClone<T>(value: T): T {
+  if (Array.isArray(value)) return value.map(deepClone) as unknown as T;
+  if (value && typeof value === "object") {
+    const out: Record<string, unknown> = {};
+    for (const [key, v] of Object.entries(value as Record<string, unknown>)) {
+      out[key] = deepClone(v);
+    }
+    return out as T;
+  }
+  return value;
+}
+
 export async function makePdfBlob(doc: object): Promise<Blob> {
   const pdfMake = await loadPdfMake();
-  return pdfMake.createPdf(structuredClone(doc)).getBlob();
+  return pdfMake.createPdf(deepClone(doc)).getBlob();
 }

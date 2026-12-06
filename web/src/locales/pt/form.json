@@ -100,17 +100,23 @@
     "delete": "Apagar",
     "confirmDelete": "Apagar os dados salvos de {{who}}?"
   },
-  "look": {
+   "look": {
     "title": "Estilo do currículo",
     "classic": "Clássico",
     "modern": "Moderno",
+    "executive": "Executivo",
+    "bold": "Marcante",
+    "fresh": "Fresco",
     "compact": "Compacto",
     "blurb": {
-      "classic": "Cabeçalho centralizado, em preto e branco. A escolha mais segura.",
-      "modern": "Alinhado à esquerda, com títulos azuis.",
+      "classic": "Cabeçalho centralizado em preto e branco. A escolha mais segura.",
+      "modern": "Detalhes em azul e ícones de contato, alinhado à esquerda.",
+      "executive": "Faixa de cabeçalho azul-marinho com linhas de seção limpas.",
+      "bold": "Nome grande com barras de seção laranja.",
+      "fresh": "Cabeçalho centralizado com títulos de seção em verde-azulado.",
       "compact": "Letra menor, para que trajetórias longas caibam em menos páginas."
     },
-    "ats": "Todos os estilos usam texto simples em uma única coluna, que os sistemas ATS leem bem.",
+    "ats": "Todos os estilos usam texto real e selecionável em uma única ordem de leitura, que os sistemas ATS leem bem.",
     "preview": "Ver o estilo {{label}}",
     "sample": "Estilo {{label}} (exemplo)",
     "selected": "Selecionado",

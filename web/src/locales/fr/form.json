@@ -100,17 +100,23 @@
     "delete": "Supprimer",
     "confirmDelete": "Supprimer les informations enregistrées de {{who}} ?"
   },
-  "look": {
+    "look": {
     "title": "Style du CV",
     "classic": "Classique",
     "modern": "Moderne",
+    "executive": "Exécutif",
+    "bold": "Affirmé",
+    "fresh": "Frais",
     "compact": "Compact",
     "blurb": {
       "classic": "En-tête centré, noir et blanc. Le choix le plus sûr.",
-      "modern": "Aligné à gauche, avec des titres bleus.",
+      "modern": "Touches de bleu et icônes de contact, aligné à gauche.",
+      "executive": "Bandeau d'en-tête bleu marine avec des filets de section sobres.",
+      "bold": "Nom en grand avec des barres de section orange.",
+      "fresh": "En-tête centré avec des titres de section turquoise.",
       "compact": "Texte plus petit, pour que les longs parcours tiennent sur moins de pages."
     },
-    "ats": "Tous les styles sont en texte simple sur une seule colonne, ce que les logiciels ATS lisent bien.",
+    "ats": "Tous les styles utilisent du vrai texte sélectionnable dans un ordre de lecture unique, ce que les logiciels ATS lisent bien.",
     "preview": "Voir le style {{label}}",
     "sample": "Style {{label}} (exemple)",
     "selected": "Sélectionné",
