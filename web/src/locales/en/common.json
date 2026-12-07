@@ -23,9 +23,12 @@
     "rights": "© {{year}} Jobsmith",
     "confirmDelete": "Delete everything Jobsmith saved on this device, including saved details and your current resume?"
   },
-  "notFound": {
-    "title": "Page not found",
-    "body": "That page doesn't exist.",
-    "cta": "Back to the start"
+   "notFound": {
+    "eyebrow": "Error 404",
+    "title": "We couldn't find that page",
+    "body": "It may have moved, or the address may have a typo. Start a new resume, or see how Jobsmith works.",
+    "cta": "Back to the start",
+    "how": "How it works",
+    "art": "A resume page with a question mark"
   }
 }

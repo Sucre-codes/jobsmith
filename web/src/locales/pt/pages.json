@@ -1,9 +1,33 @@
 {
-  "about": {
+   "about": {
     "title": "Sobre o Jobsmith",
-    "p1": "O Jobsmith escreve um currículo e uma carta de apresentação para cada vaga a que você se candidata. Você cola a vaga, adiciona seus dados e recebe arquivos que usam as palavras da própria vaga.",
-    "p2": "Os fatos vêm de você: seus empregadores, cargos, datas e formação. A IA escreve o texto em torno deles. Leia sempre o resultado antes de enviar.",
-    "p3": "O Jobsmith não guarda seu currículo nem o texto da vaga em seus servidores. Seus dados salvos ficam no seu navegador e você pode apagá-los quando quiser."
+    "eyebrow": "Sobre",
+    "headline": "Um currículo feito para cada vaga.",
+    "lead": "A maioria das pessoas envia o mesmo currículo para todo lugar, porque reescrevê-lo para cada vaga leva horas. O Jobsmith faz essa adaptação por você, em minutos.",
+    "storyTitle": "Por que ele existe",
+    "story1": "Sistemas de seleção e recrutadores procuram as palavras da vaga a que você se candidata. Um currículo que as reflete é lido. Um genérico muitas vezes não.",
+    "story2": "O Jobsmith é criado e mantido por um desenvolvedor independente. Ele existe para tornar essa adaptação rápida, gratuita e justa, para que um bom candidato não seja barrado por um currículo que nunca foi escrito para a vaga.",
+    "howTitle": "Como funciona",
+    "how": {
+      "paste": { "title": "Cole a vaga", "text": "Copie a vaga ou cole o link dela." },
+      "details": { "title": "Adicione seus dados", "text": "Preencha seu histórico uma vez. Sugerimos as palavras-chave da vaga." },
+      "download": { "title": "Baixe", "text": "Receba um currículo, uma carta de apresentação e respostas às perguntas do formulário." }
+    },
+    "principlesTitle": "No que acreditamos",
+    "principles": {
+      "yours": { "title": "Seus fatos continuam seus", "text": "Empregadores, cargos, datas e formação vêm de você, nunca da IA. Ela só escreve o texto em torno deles." },
+      "honest": { "title": "Honesto por princípio", "text": "Não inventamos habilidades, números nem resultados. Você revisa tudo antes de enviar." },
+      "ats": { "title": "Legível por máquinas", "text": "Texto simples e selecionável em uma única ordem de leitura, com títulos padrão, para que os sistemas de acompanhamento de candidatos o leiam." },
+      "private": { "title": "Privado por padrão", "text": "Sem contas. Seu currículo e o texto da vaga não ficam em nossos servidores, e o que você salvar fica no seu navegador." }
+    },
+    "limitsTitle": "O que o Jobsmith não é",
+    "limits": "Ele não pode prometer uma entrevista nem um emprego, e a IA pode errar. Pense nele como um primeiro rascunho muito rápido que você confere e torna seu.",
+    "ctaTitle": "Pronto para experimentar?",
+    "ctaStart": "Criar meu currículo",
+    "ctaHow": "Ver como funciona",
+    "contactTitle": "Dúvidas ou ideias?",
+    "contactText": "Conte o que deixaria o Jobsmith melhor.",
+    "contactButton": "Enviar feedback"
   },
   "howTo": {
     "title": "Como usar o Jobsmith",

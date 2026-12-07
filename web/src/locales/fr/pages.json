@@ -1,9 +1,33 @@
 {
-  "about": {
+    "about": {
     "title": "À propos de Jobsmith",
-    "p1": "Jobsmith rédige un CV et une lettre de motivation pour chaque emploi auquel vous postulez. Vous collez une offre, ajoutez vos informations et obtenez des fichiers qui reprennent les mots de l'offre.",
-    "p2": "Les faits viennent de vous : vos employeurs, intitulés de poste, dates et diplômes. L'IA rédige le texte autour. Relisez toujours le résultat avant de l'envoyer.",
-    "p3": "Jobsmith ne conserve ni votre CV ni le texte de l'offre sur ses serveurs. Vos informations enregistrées restent dans votre navigateur et vous pouvez les supprimer à tout moment."
+    "eyebrow": "À propos",
+    "headline": "Un CV fait pour chaque emploi.",
+    "lead": "La plupart des gens envoient le même CV partout, parce que le réécrire pour chaque offre prend des heures. Jobsmith fait l'adaptation à votre place, en quelques minutes.",
+    "storyTitle": "Pourquoi il existe",
+    "story1": "Les logiciels de recrutement et les recruteurs cherchent les mots de l'offre à laquelle vous postulez. Un CV qui les reprend est lu. Un CV générique, souvent non.",
+    "story2": "Jobsmith est créé et géré par un développeur indépendant. Il existe pour rendre cette adaptation rapide, gratuite et équitable, afin qu'un bon candidat ne soit pas écarté à cause d'un CV qui n'a jamais été écrit pour le poste.",
+    "howTitle": "Comment ça marche",
+    "how": {
+      "paste": { "title": "Collez l'offre", "text": "Copiez l'offre ou collez son lien." },
+      "details": { "title": "Ajoutez vos informations", "text": "Renseignez votre parcours une fois. Les mots-clés de l'offre vous sont suggérés." },
+      "download": { "title": "Téléchargez", "text": "Obtenez un CV, une lettre de motivation et des réponses aux questions du formulaire." }
+    },
+    "principlesTitle": "Nos principes",
+    "principles": {
+      "yours": { "title": "Vos faits restent les vôtres", "text": "Employeurs, intitulés de poste, dates et diplômes viennent de vous, jamais de l'IA. Elle ne rédige que le texte autour." },
+      "honest": { "title": "Honnête par conception", "text": "Nous n'inventons ni compétences, ni chiffres, ni résultats. Vous relisez tout avant d'envoyer." },
+      "ats": { "title": "Lisible par les machines", "text": "Du texte simple et sélectionnable dans un seul ordre de lecture, avec des titres standard, pour que les logiciels de suivi des candidatures le lisent." },
+      "private": { "title": "Privé par défaut", "text": "Pas de compte. Votre CV et le texte de l'offre ne sont pas conservés sur nos serveurs, et ce que vous enregistrez reste dans votre navigateur." }
+    },
+    "limitsTitle": "Ce que Jobsmith n'est pas",
+    "limits": "Il ne peut promettre ni entretien ni emploi, et l'IA peut se tromper. Voyez-le comme un premier brouillon très rapide que vous vérifiez et faites vôtre.",
+    "ctaTitle": "Envie d'essayer ?",
+    "ctaStart": "Créer mon CV",
+    "ctaHow": "Voir comment ça marche",
+    "contactTitle": "Des questions ou des idées ?",
+    "contactText": "Dites-nous ce qui rendrait Jobsmith meilleur.",
+    "contactButton": "Envoyer un commentaire"
   },
   "howTo": {
     "title": "Comment utiliser Jobsmith",

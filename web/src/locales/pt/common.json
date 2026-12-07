@@ -23,9 +23,12 @@
     "rights": "© {{year}} Jobsmith",
     "confirmDelete": "Apagar tudo o que o Jobsmith salvou neste dispositivo, incluindo os dados salvos e o seu currículo atual?"
   },
-  "notFound": {
-    "title": "Página não encontrada",
-    "body": "Essa página não existe.",
-    "cta": "Voltar ao início"
+   "notFound": {
+    "eyebrow": "Erro 404",
+    "title": "Não encontramos essa página",
+    "body": "Ela pode ter sido movida, ou o endereço pode ter um erro de digitação. Crie um novo currículo ou veja como o Jobsmith funciona.",
+    "cta": "Voltar ao início",
+    "how": "Como funciona",
+    "art": "Uma página de currículo com um ponto de interrogação"
   }
 }

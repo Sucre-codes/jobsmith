@@ -6,6 +6,9 @@ import App from "./App";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { initI18n } from "./i18n";
 import { ToastProvider } from "./toast";
+import { API_URL } from "./config";
+
+fetch(`${API_URL}/health`).catch(() => {});
 
 initI18n().finally(() => {
   createRoot(document.getElementById("root")!).render(

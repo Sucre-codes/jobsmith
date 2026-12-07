@@ -1,6 +1,5 @@
 import type { ReactNode } from "react";
-import { Link } from "react-router-dom";
-import { useTranslation } from "react-i18next";
+
 
 export function Page({ title, children }: { title: string; children: ReactNode }) {
   return (
@@ -11,29 +10,3 @@ export function Page({ title, children }: { title: string; children: ReactNode }
   );
 }
 
-export function AboutPage() {
-  const { t } = useTranslation("pages");
-  return (
-    <Page title={t("about.title")}>
-      <p>{t("about.p1")}</p>
-      <p>{t("about.p2")}</p>
-      <p>{t("about.p3")}</p>
-    </Page>
-  );
-}
-
-
-
-export function NotFoundPage() {
-  const { t } = useTranslation();
-  return (
-    <Page title={t("notFound.title")}>
-      <p>{t("notFound.body")}</p>
-      <p>
-        <Link to="/" className="text-ember-text underline underline-offset-4">
-          {t("notFound.cta")}
-        </Link>
-      </p>
-    </Page>
-  );
-}

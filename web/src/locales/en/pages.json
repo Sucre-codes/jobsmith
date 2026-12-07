@@ -1,9 +1,33 @@
 {
-  "about": {
+    "about": {
     "title": "About Jobsmith",
-    "p1": "Jobsmith writes a resume and a cover letter for each job you apply to. You paste a job post, add your details, and get files that use the job's own wording.",
-    "p2": "The facts come from you: your employers, titles, dates and schools. The AI writes the wording around them. Always read the result before you send it.",
-    "p3": "Jobsmith doesn't keep your resume or the job text on its servers. Your saved details stay in your browser, and you can delete them at any time."
+    "eyebrow": "About",
+    "headline": "A resume made for each job.",
+    "lead": "Most people send the same resume everywhere, because rewriting it for every job takes hours. Jobsmith does the tailoring for you, in minutes.",
+    "storyTitle": "Why it exists",
+    "story1": "Hiring software and recruiters look for the words of the job you're applying to. A resume that echoes those words gets read. A generic one often doesn't.",
+    "story2": "Jobsmith is built and run by an independent developer. It exists to make that tailoring fast, free and fair, so a good candidate isn't screened out by a resume that was never written for the job.",
+    "howTitle": "How it works",
+    "how": {
+      "paste": { "title": "Paste the job", "text": "Copy the job post or paste its link." },
+      "details": { "title": "Add your details", "text": "Fill in your history once. The job's keywords are suggested for you." },
+      "download": { "title": "Download", "text": "Get a resume, a cover letter and answers to form questions." }
+    },
+    "principlesTitle": "What we stand for",
+    "principles": {
+      "yours": { "title": "Your facts stay yours", "text": "Employers, job titles, dates and schools come from you, never from the AI. It only writes the wording around them." },
+      "honest": { "title": "Honest by design", "text": "We don't invent skills, numbers or results. You review everything before you send it." },
+      "ats": { "title": "Readable by machines", "text": "Plain, selectable text in one reading order, with standard headings, so applicant tracking systems can read it." },
+      "private": { "title": "Private by default", "text": "No accounts. Your resume and the job text aren't kept on our servers, and anything you save stays in your browser." }
+    },
+    "limitsTitle": "What Jobsmith is not",
+    "limits": "It can't promise an interview or a job, and AI can make mistakes. Think of it as a very fast first draft that you check and make your own.",
+    "ctaTitle": "Ready to try it?",
+    "ctaStart": "Start your resume",
+    "ctaHow": "See how it works",
+    "contactTitle": "Questions or ideas?",
+    "contactText": "Tell us what would make Jobsmith better.",
+    "contactButton": "Send feedback"
   },
   "howTo": {
     "title": "How to use Jobsmith",

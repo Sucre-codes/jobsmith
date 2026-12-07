@@ -50,7 +50,11 @@ export default function Shell() {
       ?.setAttribute("content", t("common:meta.description"));
   }, [pathname, t]);
 
-  
+    useEffect(() => {
+    const open = () => setFeedbackOpen(true);
+    window.addEventListener("jobsmith:feedback", open);
+    return () => window.removeEventListener("jobsmith:feedback", open);
+  }, []);
 
   function getScreen(): string {
     return pathname === "/" ? getScreenLabel() || "home" : pathname.slice(1);
