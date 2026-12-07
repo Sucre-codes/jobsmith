@@ -16,5 +16,23 @@
   "terms": {
     "title": "Terms of use",
     "soon": "This page is being finalized before launch."
+  },
+    "faq": {
+    "title": "Questions",
+    "items": {
+      "free": { "q": "Is Jobsmith free?", "a": "Yes. There's no account and no payment. To keep it available for everyone, each browser has a daily limit that most people never reach." },
+      "details": { "q": "What happens to my details?", "a": "Jobsmith doesn't keep your resume or the job text on its servers. Your text is sent to an AI service to write the result, and anything you choose to save stays in your own browser. Read the privacy page for the full picture." },
+      "ats": { "q": "Will my resume pass ATS?", "a": "Every look uses real text in a single reading order, standard section headings and the job's own wording, which is what applicant tracking systems read well. No tool can promise a result, because each system works differently." },
+      "ai": { "q": "Does the AI make things up?", "a": "Your employers, job titles, dates and schools come straight from you. The AI writes the wording around them and may describe typical duties for your role. Read everything before you send it, and fix anything that doesn't match what you did." },
+      "links": { "q": "Which job links work?", "a": "Most company career pages work. Some big job sites block automatic reading. If that happens, copy the job description and paste it instead." },
+      "save": { "q": "Can I save my details?", "a": "Yes. On the last page, choose to save your details on this device. They stay in your browser for up to 14 days after you last use them. Skills and tools are chosen fresh for each job, and you can delete everything from the link at the bottom of any page." },
+      "get": { "q": "What do I get at the end?", "a": "A resume as a PDF, a cover letter as a PDF and as plain text, buttons to copy your details with one tap, and a helper that answers application form questions." },
+      "check": { "q": "Why is there a human check?", "a": "It stops automated programs from using up the free service. It takes a moment and usually appears only once." },
+      "languages": { "q": "Which languages does it support?", "a": "The site works in English, Spanish, French and Portuguese. Resumes and cover letters can be written in ten languages, and Jobsmith picks the job post's language for you." }
+    }
+  },
+  "legal": {
+    "updated": "Last updated: {{date}}",
+    "note": "This page is written in English, and the English version is the one that applies."
   }
 }

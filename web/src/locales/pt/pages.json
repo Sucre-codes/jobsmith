@@ -16,5 +16,23 @@
   "terms": {
     "title": "Termos de uso",
     "soon": "Esta página está sendo finalizada antes do lançamento."
+  },
+    "faq": {
+    "title": "Perguntas frequentes",
+    "items": {
+      "free": { "q": "O Jobsmith é gratuito?", "a": "Sim. Não há conta nem pagamento. Para continuar disponível para todos, cada navegador tem um limite diário que a maioria das pessoas nunca atinge." },
+      "details": { "q": "O que acontece com meus dados?", "a": "O Jobsmith não guarda seu currículo nem o texto da vaga em seus servidores. Seu texto é enviado a um serviço de IA para escrever o resultado, e o que você escolher salvar fica no seu próprio navegador. Leia a página de privacidade para ver os detalhes." },
+      "ats": { "q": "Meu currículo vai passar em um ATS?", "a": "Todos os estilos usam texto real em uma única ordem de leitura, títulos de seção padrão e as palavras da própria vaga, que é o que os sistemas de acompanhamento de candidatos leem bem. Nenhuma ferramenta pode prometer um resultado, porque cada sistema funciona de um jeito." },
+      "ai": { "q": "A IA inventa coisas?", "a": "Seus empregadores, cargos, datas e formação vêm direto de você. A IA escreve o texto em torno deles e pode descrever atividades típicas do seu cargo. Leia tudo antes de enviar e corrija o que não corresponder ao que você fez." },
+      "links": { "q": "Quais links de vagas funcionam?", "a": "A maioria das páginas de carreiras das empresas funciona. Alguns grandes sites de vagas bloqueiam a leitura automática. Se isso acontecer, copie a descrição da vaga e cole." },
+      "save": { "q": "Posso salvar meus dados?", "a": "Sim. Na última página, escolha salvar seus dados neste dispositivo. Eles ficam no seu navegador por até 14 dias após o último uso. Habilidades e ferramentas são escolhidas de novo a cada vaga, e você pode apagar tudo pelo link no final de qualquer página." },
+      "get": { "q": "O que recebo no final?", "a": "Um currículo em PDF, uma carta de apresentação em PDF e em texto simples, botões para copiar seus dados com um toque e um assistente que responde às perguntas dos formulários de candidatura." },
+      "check": { "q": "Por que há uma verificação humana?", "a": "Ela impede que programas automáticos esgotem o serviço gratuito. Leva um instante e normalmente aparece só uma vez." },
+      "languages": { "q": "Quais idiomas são aceitos?", "a": "O site funciona em inglês, espanhol, francês e português. Currículos e cartas podem ser escritos em dez idiomas, e o Jobsmith escolhe para você o idioma da vaga." }
+    }
+  },
+  "legal": {
+    "updated": "Última atualização: {{date}}",
+    "note": "Esta página está escrita em inglês, e a versão em inglês é a que vale."
   }
 }

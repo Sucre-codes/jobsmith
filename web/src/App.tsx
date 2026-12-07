@@ -2,12 +2,9 @@ import { Route, Routes } from "react-router-dom";
 import Shell from "./components/Shell";
 import Home from "./pages/Home";
 import HowToUsePage from "./pages/HowToUsePage";
-import {
-  AboutPage,
-  NotFoundPage,
-  PrivacyPage,
-  TermsPage,
-} from "./pages/StaticPages";
+import { AboutPage, NotFoundPage } from "./pages/StaticPages";
+import PrivacyPage from "./pages/PrivacyPage";
+import TermsPage from "./pages/TermsPage";
 
 export default function App() {
   return (

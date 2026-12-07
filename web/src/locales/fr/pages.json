@@ -16,5 +16,23 @@
   "terms": {
     "title": "Conditions d'utilisation",
     "soon": "Cette page est en cours de finalisation avant le lancement."
+  },
+    "faq": {
+    "title": "Questions fréquentes",
+    "items": {
+      "free": { "q": "Jobsmith est-il gratuit ?", "a": "Oui. Il n'y a ni compte ni paiement. Pour rester accessible à tous, chaque navigateur a une limite quotidienne que la plupart des gens n'atteignent jamais." },
+      "details": { "q": "Que deviennent mes informations ?", "a": "Jobsmith ne conserve ni votre CV ni le texte de l'offre sur ses serveurs. Votre texte est envoyé à un service d'IA pour rédiger le résultat, et ce que vous choisissez d'enregistrer reste dans votre propre navigateur. Consultez la page de confidentialité pour tous les détails." },
+      "ats": { "q": "Mon CV passera-t-il les logiciels ATS ?", "a": "Tous les styles utilisent du vrai texte dans un seul ordre de lecture, des titres de section standard et les mots de l'offre elle-même, ce que les logiciels de suivi des candidatures lisent bien. Aucun outil ne peut promettre un résultat, car chaque système fonctionne différemment." },
+      "ai": { "q": "L'IA invente-t-elle des choses ?", "a": "Vos employeurs, intitulés de poste, dates et diplômes viennent directement de vous. L'IA rédige le texte autour et peut décrire les missions habituelles de votre poste. Relisez tout avant d'envoyer et corrigez ce qui ne correspond pas à ce que vous avez fait." },
+      "links": { "q": "Quels liens d'offres fonctionnent ?", "a": "La plupart des pages carrières d'entreprise fonctionnent. Certains grands sites d'emploi bloquent la lecture automatique. Dans ce cas, copiez la description du poste et collez-la." },
+      "save": { "q": "Puis-je enregistrer mes informations ?", "a": "Oui. Sur la dernière page, choisissez d'enregistrer vos informations sur cet appareil. Elles restent dans votre navigateur jusqu'à 14 jours après votre dernière utilisation. Les compétences et les outils sont choisis à nouveau pour chaque offre, et vous pouvez tout supprimer avec le lien en bas de n'importe quelle page." },
+      "get": { "q": "Que reçois-je à la fin ?", "a": "Un CV en PDF, une lettre de motivation en PDF et en texte brut, des boutons pour copier vos informations d'un geste et un assistant qui répond aux questions des formulaires de candidature." },
+      "check": { "q": "Pourquoi une vérification humaine ?", "a": "Elle empêche les programmes automatiques d'épuiser le service gratuit. Elle prend un instant et n'apparaît généralement qu'une fois." },
+      "languages": { "q": "Quelles langues sont prises en charge ?", "a": "Le site fonctionne en anglais, espagnol, français et portugais. Les CV et lettres peuvent être rédigés en dix langues, et Jobsmith choisit pour vous la langue de l'offre." }
+    }
+  },
+  "legal": {
+    "updated": "Dernière mise à jour : {{date}}",
+    "note": "Cette page est rédigée en anglais, et la version anglaise est celle qui fait foi."
   }
 }

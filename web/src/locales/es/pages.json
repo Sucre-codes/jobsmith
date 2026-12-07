@@ -16,5 +16,23 @@
   "terms": {
     "title": "Términos de uso",
     "soon": "Esta página se está terminando antes del lanzamiento."
+  },
+    "faq": {
+    "title": "Preguntas frecuentes",
+    "items": {
+      "free": { "q": "¿Jobsmith es gratis?", "a": "Sí. No hay cuenta ni pago. Para que siga disponible para todos, cada navegador tiene un límite diario que la mayoría de las personas nunca alcanza." },
+      "details": { "q": "¿Qué pasa con mis datos?", "a": "Jobsmith no guarda tu currículum ni el texto de la oferta en sus servidores. Tu texto se envía a un servicio de IA para escribir el resultado, y lo que decidas guardar se queda en tu propio navegador. Lee la página de privacidad para ver todos los detalles." },
+      "ats": { "q": "¿Mi currículum pasará un ATS?", "a": "Todos los estilos usan texto real en un único orden de lectura, títulos de sección estándar y las palabras de la propia oferta, que es lo que los sistemas de seguimiento de candidatos leen bien. Ninguna herramienta puede prometer un resultado, porque cada sistema funciona de forma distinta." },
+      "ai": { "q": "¿La IA inventa cosas?", "a": "Tus empleadores, cargos, fechas y estudios vienen directamente de ti. La IA redacta el texto alrededor de ellos y puede describir funciones habituales de tu puesto. Léelo todo antes de enviarlo y corrige lo que no coincida con lo que hiciste." },
+      "links": { "q": "¿Qué enlaces de empleo funcionan?", "a": "La mayoría de las páginas de empleo de las empresas funcionan. Algunos sitios grandes de empleo bloquean la lectura automática. Si pasa, copia la descripción del empleo y pégala." },
+      "save": { "q": "¿Puedo guardar mis datos?", "a": "Sí. En la última página, elige guardar tus datos en este dispositivo. Se quedan en tu navegador hasta 14 días después de tu último uso. Las habilidades y herramientas se eligen de nuevo para cada empleo, y puedes borrarlo todo con el enlace al final de cualquier página." },
+      "get": { "q": "¿Qué obtengo al final?", "a": "Un currículum en PDF, una carta de presentación en PDF y en texto sin formato, botones para copiar tus datos con un toque y un asistente que responde las preguntas de los formularios de postulación." },
+      "check": { "q": "¿Por qué hay una verificación humana?", "a": "Evita que programas automáticos agoten el servicio gratuito. Toma un momento y normalmente aparece solo una vez." },
+      "languages": { "q": "¿Qué idiomas admite?", "a": "El sitio funciona en inglés, español, francés y portugués. Los currículums y las cartas pueden escribirse en diez idiomas, y Jobsmith elige por ti el idioma de la oferta." }
+    }
+  },
+  "legal": {
+    "updated": "Última actualización: {{date}}",
+    "note": "Esta página está escrita en inglés, y la versión en inglés es la que se aplica."
   }
 }

@@ -7,6 +7,7 @@ import Wizard from "../components/Wizard";
 import { setScreenLabel } from "../screen";
 import { clearSession, loadSession, type Session } from "../storage";
 import { useTranslation } from "react-i18next";
+import Faq from "../components/Faq";
 
 export default function Home() {
     const { t } = useTranslation("tool");
@@ -71,13 +72,16 @@ export default function Home() {
         />
       ) : waiting ? (
         <WelcomeBack app={waiting} onContinue={continueSaved} onNew={applyForAnother} />
-      ) : (
-        <JobInput
-          onDone={(a) => {
-            setRestored(null);
-            setAnalysis(a);
-          }}
-        />
+         ) : (
+        <>
+          <JobInput
+            onDone={(a) => {
+              setRestored(null);
+              setAnalysis(a);
+            }}
+          />
+          <Faq />
+        </>
       )}
     </div>
   );

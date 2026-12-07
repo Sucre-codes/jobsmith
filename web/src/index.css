@@ -141,6 +141,15 @@
   animation: step-in 200ms ease-out;
 }
 
+@keyframes dot-fill {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   ::before,

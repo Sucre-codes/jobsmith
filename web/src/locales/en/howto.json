@@ -7,7 +7,9 @@
     "done": "Done",
     "close": "Close",
     "fullGuide": "Not clear? Read the full guide",
-    "goTo": "Go to step {{n}}"
+    "goTo": "Go to step {{n}}",
+    "pause": "Pause autoplay", 
+    "play": "Play autoplay"
   },
   "device": { "label": "Show on", "laptop": "Laptop", "phone": "Phone" },
   "page": {

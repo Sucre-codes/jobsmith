@@ -26,7 +26,7 @@ export async function initI18n(): Promise<void> {
       nonExplicitSupportedLngs: true,
       load: "languageOnly",
       fallbackLng: "en",
-            ns: ["common", "errors", "tool", "form", "results"],
+      ns: ["common", "errors", "tool", "form", "results", "pages"],
       defaultNS: "common",
       detection: {
         order: ["localStorage", "navigator"],

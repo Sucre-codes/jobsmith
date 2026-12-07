@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 
-function Page({ title, children }: { title: string; children: ReactNode }) {
+export function Page({ title, children }: { title: string; children: ReactNode }) {
   return (
     <article className="w-full max-w-2xl py-6">
       <h1 className="text-3xl font-semibold text-ink sm:text-4xl">{title}</h1>
@@ -22,23 +22,7 @@ export function AboutPage() {
   );
 }
 
-export function PrivacyPage() {
-  const { t } = useTranslation("pages");
-  return (
-    <Page title={t("privacy.title")}>
-      <p>{t("privacy.soon")}</p>
-    </Page>
-  );
-}
 
-export function TermsPage() {
-  const { t } = useTranslation("pages");
-  return (
-    <Page title={t("terms.title")}>
-      <p>{t("terms.soon")}</p>
-    </Page>
-  );
-}
 
 export function NotFoundPage() {
   const { t } = useTranslation();

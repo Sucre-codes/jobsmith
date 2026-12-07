@@ -7,7 +7,9 @@
     "done": "Terminé",
     "close": "Fermer",
     "fullGuide": "Pas clair ? Lisez le guide complet",
-    "goTo": "Aller à l'étape {{n}}"
+    "goTo": "Aller à l'étape {{n}}",
+    "pause": "Mettre en pause la lecture automatique", 
+    "play": "Reprendre la lecture automatique"
   },
   "device": { "label": "Afficher sur", "laptop": "Ordinateur", "phone": "Téléphone" },
   "page": {
