@@ -8,6 +8,7 @@ import { setScreenLabel } from "../screen";
 import { clearSession, loadSession, type Session } from "../storage";
 import { useTranslation } from "react-i18next";
 import Faq from "../components/Faq";
+import AdSlot from "../components/AdSlot";
 
 export default function Home() {
     const { t } = useTranslation("tool");
@@ -80,6 +81,7 @@ export default function Home() {
               setAnalysis(a);
             }}
           />
+          <AdSlot className="mt-8 max-w-xl" />
           <Faq />
         </>
       )}

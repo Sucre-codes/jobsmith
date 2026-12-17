@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import DeviceToggle from "../components/howto/DeviceToggle";
+import AdSlot from "../components/AdSlot";
 import { STEPS, StepMock, type Device } from "../components/howto/Mocks";
 
 export default function HowToUsePage() {
@@ -38,7 +39,7 @@ export default function HowToUsePage() {
           </li>
         ))}
       </ol>
-
+          <AdSlot className="mt-14" />
       <div className="mt-14">
         <Link
           to="/"

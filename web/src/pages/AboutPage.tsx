@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { BadgeCheck, ClipboardPaste, Download, Lock, ScanText, UserCheck, UserRound } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import Logo from "../components/Logo";
+import AdSlot from "../components/AdSlot";
 
 const HOW = [
   { id: "paste", icon: ClipboardPaste },
@@ -95,7 +96,7 @@ export default function AboutPage() {
         <h2 className="text-xl font-semibold text-ink">{t("about.limitsTitle")}</h2>
         <p className="mt-2 leading-relaxed text-soft">{t("about.limits")}</p>
       </section>
-
+      <AdSlot className="mt-14" />
       <section className="mt-14 rounded-3xl bg-ember px-6 py-10 text-center text-white sm:px-12">
         <h2 className="font-display text-3xl font-semibold">{t("about.ctaTitle")}</h2>
         <div className="mt-6 flex flex-wrap justify-center gap-3">

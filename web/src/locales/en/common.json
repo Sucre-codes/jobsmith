@@ -30,5 +30,6 @@
     "cta": "Back to the start",
     "how": "How it works",
     "art": "A resume page with a question mark"
-  }
+  },
+  "ads": { "label": "Advertisement" }
 }

@@ -30,5 +30,6 @@
     "cta": "Retour à l'accueil",
     "how": "Comment ça marche",
     "art": "Une page de CV avec un point d'interrogation"
-  }
+  },
+  "ads": { "label": "Publicité" }
 }

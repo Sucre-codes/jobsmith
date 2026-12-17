@@ -30,5 +30,6 @@
     "cta": "Volver al inicio",
     "how": "Cómo funciona",
     "art": "Una página de currículum con un signo de interrogación"
-  }
+  },
+  "ads": { "label": "Publicidad" }
 }

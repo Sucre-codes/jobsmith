@@ -1,6 +1,8 @@
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { Page } from "./StaticPages";
+import AdSlot from "../components/AdSlot";
+
 
 export function LegalPage({ title, children }: { title: string; children: ReactNode }) {
   const { t, i18n } = useTranslation("pages");
@@ -14,6 +16,7 @@ export function LegalPage({ title, children }: { title: string; children: ReactN
       <p className="text-sm text-muted">{t("legal.updated", { date })}</p>
       {lng !== "en" && <p className="rounded-lg bg-sunken p-3 text-sm text-soft">{t("legal.note")}</p>}
       {children}
+      <AdSlot className="mt-14" />
     </Page>
   );
 }
